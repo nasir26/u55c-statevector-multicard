@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+title: "u55c-statevector-multicard: distributed complex128 statevector simulator on four AMD Alveo U55C cards"
+type: software
+version: 1.0.0
+date-released: 2026-11-09
+authors:
+  - family-names: Ali
+    given-names: Nasir
+    affiliation: "Centre for Development of Advanced Computing (C-DAC), Noida, India"
+repository-code: "https://github.com/nasir26/u55c-statevector-multicard"
+keywords: [multi FPGA, quantum circuit simulation, distributed statevector, HBM, Alveo U55C, complex128]
+preferred-citation:
+  type: article
+  title: "Multi-FPGA Quantum Circuit Simulation: A Distributed Statevector Architecture on Four Xilinx Alveo U55C Accelerators"
+  authors:
+    - family-names: Ali
+      given-names: Nasir
+  year: 2026
+  doi: 10.21203/rs.3.rs-10128153/v1
+  notes: "Research Square preprint; revision under review at The Journal of Supercomputing"
