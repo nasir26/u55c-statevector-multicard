@@ -1,0 +1,12 @@
+[2026-10-12T11:53:26+05:30] campaign6 (reruns on clean cards, commit f154f10) started
+[2026-10-12T11:53:26+05:30] stage clean start
+[2026-10-12T11:53:37+05:30] cards loaded with v06 exit 0
+[2026-10-12T11:53:37+05:30] stage clean end
+[2026-10-12T11:53:37+05:30] stage diagabl start
+[2026-10-12T12:01:16+05:30] baseline/v06_diag_on exit 0
+[2026-10-12T12:09:06+05:30] baseline/v06_diag_off exit 0
+[2026-10-12T12:09:06+05:30] stage diagabl end
+[2026-10-12T12:09:06+05:30] stage max31ref start
+[2026-10-12T12:28:49+05:30] main/max31ref_4c exit 0
+[2026-10-12T12:28:49+05:30] stage max31ref end
+[2026-10-12T12:28:49+05:30] CAMPAIGN6_DONE

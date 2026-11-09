@@ -1,0 +1,343 @@
+qft            n=20 C=1 P=8 f=111a rep=0 e2e=0.1180 kern=0.0297 exch=0.0080 
+qft            n=20 C=1 P=8 f=111a rep=1 e2e=0.1068 kern=0.0296 exch=0.0043 
+qft            n=20 C=1 P=8 f=111a rep=2 e2e=0.1080 kern=0.0306 exch=0.0056 
+qft            n=20 C=1 P=8 f=111a rep=3 e2e=0.1011 kern=0.0293 exch=0.0044 
+qft            n=20 C=1 P=8 f=111a rep=4 e2e=0.1028 kern=0.0295 exch=0.0044 
+qft            n=20 C=1 P=8 f=111a rep=5 e2e=0.1061 kern=0.0303 exch=0.0043 maxerr=0.00e+00 1-F=0.00e+00
+qft            n=22 C=1 P=8 f=111a rep=0 e2e=0.2592 kern=0.1276 exch=0.0137 
+qft            n=22 C=1 P=8 f=111a rep=1 e2e=0.2531 kern=0.1273 exch=0.0120 
+qft            n=22 C=1 P=8 f=111a rep=2 e2e=0.2508 kern=0.1271 exch=0.0119 
+qft            n=22 C=1 P=8 f=111a rep=3 e2e=0.2506 kern=0.1270 exch=0.0119 
+qft            n=22 C=1 P=8 f=111a rep=4 e2e=0.2498 kern=0.1276 exch=0.0120 
+qft            n=22 C=1 P=8 f=111a rep=5 e2e=0.2515 kern=0.1278 exch=0.0122 maxerr=8.67e-19 1-F=2.15e-30
+qft            n=24 C=1 P=8 f=111a rep=0 e2e=0.8158 kern=0.5850 exch=0.0470 
+qft            n=24 C=1 P=8 f=111a rep=1 e2e=0.8091 kern=0.5840 exch=0.0473 
+qft            n=24 C=1 P=8 f=111a rep=2 e2e=0.8135 kern=0.5843 exch=0.0461 
+qft            n=24 C=1 P=8 f=111a rep=3 e2e=0.8098 kern=0.5842 exch=0.0472 
+qft            n=24 C=1 P=8 f=111a rep=4 e2e=0.8081 kern=0.5842 exch=0.0466 
+qft            n=24 C=1 P=8 f=111a rep=5 e2e=0.8087 kern=0.5838 exch=0.0469 maxerr=4.61e-19 1-F=2.45e-30
+qft            n=26 C=1 P=8 f=111a rep=0 e2e=3.2760 kern=2.7094 exch=0.1882 
+qft            n=26 C=1 P=8 f=111a rep=1 e2e=3.2728 kern=2.7095 exch=0.1904 
+qft            n=26 C=1 P=8 f=111a rep=2 e2e=3.2717 kern=2.7094 exch=0.1908 
+qft            n=26 C=1 P=8 f=111a rep=3 e2e=3.2538 kern=2.7095 exch=0.1909 
+qft            n=26 C=1 P=8 f=111a rep=4 e2e=3.2722 kern=2.7101 exch=0.1895 
+qft            n=26 C=1 P=8 f=111a rep=5 e2e=3.2674 kern=2.7098 exch=0.1880 maxerr=2.57e-19 1-F=3.15e-30
+qft            n=28 C=1 P=16 f=111a rep=0 e2e=13.8187 kern=12.1087 exch=0.8379 
+qft            n=20 C=4 P=8 f=111a rep=0 e2e=0.1669 kern=0.0148 exch=0.0474 
+qft            n=20 C=4 P=8 f=111a rep=1 e2e=0.1538 kern=0.0147 exch=0.0442 
+qft            n=20 C=4 P=8 f=111a rep=2 e2e=0.1591 kern=0.0149 exch=0.0460 
+qft            n=20 C=4 P=8 f=111a rep=3 e2e=0.1541 kern=0.0143 exch=0.0441 
+qft            n=20 C=4 P=8 f=111a rep=4 e2e=0.1556 kern=0.0142 exch=0.0445 
+qft            n=20 C=4 P=8 f=111a rep=5 e2e=0.1533 kern=0.0140 exch=0.0461 maxerr=0.00e+00 1-F=0.00e+00
+qft            n=22 C=4 P=8 f=111a rep=0 e2e=0.2901 kern=0.0409 exch=0.1047 
+qft            n=22 C=4 P=8 f=111a rep=1 e2e=0.2873 kern=0.0400 exch=0.0993 
+qft            n=22 C=4 P=8 f=111a rep=2 e2e=0.2793 kern=0.0393 exch=0.1000 
+qft            n=22 C=4 P=8 f=111a rep=3 e2e=0.2790 kern=0.0399 exch=0.0999 
+qft            n=22 C=4 P=8 f=111a rep=4 e2e=0.2870 kern=0.0402 exch=0.1040 
+qft            n=22 C=4 P=8 f=111a rep=5 e2e=0.2821 kern=0.0402 exch=0.1013 maxerr=8.67e-19 1-F=2.15e-30
+qft            n=24 C=4 P=8 f=111a rep=0 e2e=0.6822 kern=0.1541 exch=0.3049 
+qft            n=24 C=4 P=8 f=111a rep=1 e2e=0.6757 kern=0.1540 exch=0.3049 
+qft            n=24 C=4 P=8 f=111a rep=2 e2e=0.6765 kern=0.1546 exch=0.2991 
+qft            n=24 C=4 P=8 f=111a rep=3 e2e=0.6870 kern=0.1536 exch=0.3192 
+qft            n=24 C=4 P=8 f=111a rep=4 e2e=0.6775 kern=0.1548 exch=0.3042 
+qft            n=24 C=4 P=8 f=111a rep=5 e2e=0.6741 kern=0.1549 exch=0.3046 maxerr=4.61e-19 1-F=2.45e-30
+qft            n=26 C=4 P=8 f=111a rep=0 e2e=2.0964 kern=0.6869 exch=1.0057 
+qft            n=26 C=4 P=8 f=111a rep=1 e2e=2.0675 kern=0.6844 exch=0.9861 
+qft            n=26 C=4 P=8 f=111a rep=2 e2e=2.0931 kern=0.6853 exch=1.0141 
+qft            n=26 C=4 P=8 f=111a rep=3 e2e=2.0976 kern=0.6859 exch=1.0113 
+qft            n=26 C=4 P=8 f=111a rep=4 e2e=2.1310 kern=0.6860 exch=1.0478 
+qft            n=26 C=4 P=8 f=111a rep=5 e2e=2.1099 kern=0.6991 exch=1.0086 maxerr=2.57e-19 1-F=3.15e-30
+qft            n=28 C=4 P=8 f=111a rep=0 e2e=7.7260 kern=3.1168 exch=3.5722 
+qft            n=28 C=4 P=8 f=111a rep=1 e2e=7.6746 kern=3.1169 exch=3.5320 
+qft            n=28 C=4 P=8 f=111a rep=2 e2e=7.7696 kern=3.1162 exch=3.6269 
+qft            n=28 C=4 P=8 f=111a rep=3 e2e=7.6622 kern=3.1171 exch=3.5450 
+qft            n=28 C=4 P=8 f=111a rep=4 e2e=7.7647 kern=3.1168 exch=3.6155 
+qft            n=28 C=4 P=8 f=111a rep=5 e2e=7.6501 kern=3.1161 exch=3.5253 maxerr=1.36e-19 1-F=3.52e-30
+ghz            n=20 C=4 P=8 f=111a rep=0 e2e=0.0591 kern=0.0030 exch=0.0104 
+ghz            n=20 C=4 P=8 f=111a rep=1 e2e=0.0464 kern=0.0023 exch=0.0082 
+ghz            n=20 C=4 P=8 f=111a rep=2 e2e=0.0499 kern=0.0027 exch=0.0099 
+ghz            n=20 C=4 P=8 f=111a rep=3 e2e=0.0461 kern=0.0023 exch=0.0097 
+ghz            n=20 C=4 P=8 f=111a rep=4 e2e=0.0483 kern=0.0023 exch=0.0101 
+ghz            n=20 C=4 P=8 f=111a rep=5 e2e=0.0438 kern=0.0023 exch=0.0096 maxerr=0.00e+00 1-F=0.00e+00
+ghz            n=22 C=4 P=8 f=111a rep=0 e2e=0.0899 kern=0.0067 exch=0.0239 
+ghz            n=22 C=4 P=8 f=111a rep=1 e2e=0.0747 kern=0.0042 exch=0.0231 
+ghz            n=22 C=4 P=8 f=111a rep=2 e2e=0.0746 kern=0.0045 exch=0.0213 
+ghz            n=22 C=4 P=8 f=111a rep=3 e2e=0.0774 kern=0.0065 exch=0.0219 
+ghz            n=22 C=4 P=8 f=111a rep=4 e2e=0.0730 kern=0.0045 exch=0.0208 
+ghz            n=22 C=4 P=8 f=111a rep=5 e2e=0.0731 kern=0.0045 exch=0.0207 maxerr=1.11e-16 1-F=1.23e-32
+ghz            n=24 C=4 P=8 f=111a rep=0 e2e=0.1769 kern=0.0132 exch=0.0675 
+ghz            n=24 C=4 P=8 f=111a rep=1 e2e=0.1680 kern=0.0129 exch=0.0639 
+ghz            n=24 C=4 P=8 f=111a rep=2 e2e=0.1698 kern=0.0128 exch=0.0638 
+ghz            n=24 C=4 P=8 f=111a rep=3 e2e=0.1686 kern=0.0128 exch=0.0634 
+ghz            n=24 C=4 P=8 f=111a rep=4 e2e=0.1737 kern=0.0131 exch=0.0645 
+ghz            n=24 C=4 P=8 f=111a rep=5 e2e=0.1704 kern=0.0132 exch=0.0635 maxerr=1.11e-16 1-F=1.23e-32
+ghz            n=26 C=4 P=8 f=111a rep=0 e2e=0.5648 kern=0.0518 exch=0.2443 
+ghz            n=26 C=4 P=8 f=111a rep=1 e2e=0.5588 kern=0.0521 exch=0.2420 
+ghz            n=26 C=4 P=8 f=111a rep=2 e2e=0.5472 kern=0.0523 exch=0.2311 
+ghz            n=26 C=4 P=8 f=111a rep=3 e2e=0.5498 kern=0.0523 exch=0.2387 
+ghz            n=26 C=4 P=8 f=111a rep=4 e2e=0.5417 kern=0.0522 exch=0.2333 
+ghz            n=26 C=4 P=8 f=111a rep=5 e2e=0.5565 kern=0.0524 exch=0.2405 maxerr=1.11e-16 1-F=1.23e-32
+ghz            n=28 C=4 P=8 f=111a rep=0 e2e=1.9622 kern=0.2035 exch=0.8651 
+ghz            n=28 C=4 P=8 f=111a rep=1 e2e=1.9674 kern=0.2035 exch=0.8534 
+ghz            n=28 C=4 P=8 f=111a rep=2 e2e=1.9536 kern=0.2035 exch=0.8609 
+ghz            n=28 C=4 P=8 f=111a rep=3 e2e=1.9510 kern=0.2035 exch=0.8592 
+ghz            n=28 C=4 P=8 f=111a rep=4 e2e=1.9732 kern=0.2039 exch=0.8704 
+ghz            n=28 C=4 P=8 f=111a rep=5 e2e=1.9721 kern=0.2036 exch=0.8722 maxerr=1.11e-16 1-F=1.23e-32
+rand10         n=20 C=4 P=8 f=111a rep=0 e2e=0.3891 kern=0.0312 exch=0.1760 
+rand10         n=20 C=4 P=8 f=111a rep=1 e2e=0.3730 kern=0.0307 exch=0.1680 
+rand10         n=20 C=4 P=8 f=111a rep=2 e2e=0.3789 kern=0.0308 exch=0.1694 
+rand10         n=20 C=4 P=8 f=111a rep=3 e2e=0.3745 kern=0.0308 exch=0.1655 
+rand10         n=20 C=4 P=8 f=111a rep=4 e2e=0.3721 kern=0.0305 exch=0.1668 
+rand10         n=20 C=4 P=8 f=111a rep=5 e2e=0.3617 kern=0.0308 exch=0.1620 maxerr=5.58e-18 1-F=2.42e-30
+rand10         n=22 C=4 P=8 f=111a rep=0 e2e=0.6169 kern=0.0586 exch=0.3299 
+rand10         n=22 C=4 P=8 f=111a rep=1 e2e=0.6065 kern=0.0588 exch=0.3197 
+rand10         n=22 C=4 P=8 f=111a rep=2 e2e=0.6115 kern=0.0605 exch=0.3182 
+rand10         n=22 C=4 P=8 f=111a rep=3 e2e=0.6088 kern=0.0603 exch=0.3207 
+rand10         n=22 C=4 P=8 f=111a rep=4 e2e=0.6201 kern=0.0596 exch=0.3201 
+rand10         n=22 C=4 P=8 f=111a rep=5 e2e=0.6144 kern=0.0595 exch=0.3216 maxerr=3.30e-18 1-F=2.76e-30
+rand10         n=24 C=4 P=8 f=111a rep=0 e2e=1.5336 kern=0.1976 exch=1.0208 
+rand10         n=24 C=4 P=8 f=111a rep=1 e2e=1.5232 kern=0.1976 exch=1.0180 
+rand10         n=24 C=4 P=8 f=111a rep=2 e2e=1.5354 kern=0.1982 exch=1.0264 
+rand10         n=24 C=4 P=8 f=111a rep=3 e2e=1.5466 kern=0.1980 exch=1.0367 
+rand10         n=24 C=4 P=8 f=111a rep=4 e2e=1.5229 kern=0.1964 exch=1.0192 
+rand10         n=24 C=4 P=8 f=111a rep=5 e2e=1.5357 kern=0.1990 exch=1.0218 maxerr=1.70e-18 1-F=3.12e-30
+rand10         n=26 C=4 P=8 f=111a rep=0 e2e=4.5569 kern=0.7667 exch=3.2746 
+rand10         n=26 C=4 P=8 f=111a rep=1 e2e=4.6080 kern=0.7669 exch=3.3247 
+rand10         n=26 C=4 P=8 f=111a rep=2 e2e=4.7912 kern=0.7683 exch=3.4905 
+rand10         n=26 C=4 P=8 f=111a rep=3 e2e=4.8065 kern=0.7681 exch=3.5169 
+rand10         n=26 C=4 P=8 f=111a rep=4 e2e=4.8311 kern=0.7841 exch=3.5267 
+rand10         n=26 C=4 P=8 f=111a rep=5 e2e=4.7795 kern=0.7692 exch=3.5012 maxerr=1.21e-18 1-F=3.39e-30
+rand10         n=28 C=4 P=8 f=111a rep=0 e2e=19.6412 kern=3.2572 exch=15.2803 
+rand10         n=28 C=4 P=8 f=111a rep=1 e2e=19.5714 kern=3.2574 exch=15.2039 
+rand10         n=28 C=4 P=8 f=111a rep=2 e2e=19.6500 kern=3.2577 exch=15.2953 
+rand10         n=28 C=4 P=8 f=111a rep=3 e2e=19.6915 kern=3.2578 exch=15.3236 
+rand10         n=28 C=4 P=8 f=111a rep=4 e2e=19.5881 kern=3.2830 exch=15.1982 
+rand10         n=28 C=4 P=8 f=111a rep=5 e2e=19.6093 kern=3.2596 exch=15.2487 maxerr=6.10e-19 1-F=3.67e-30
+qft            n=28 C=4 P=8 f=111a rep=0 e2e=7.7086 kern=3.1158 exch=3.5691 
+qft            n=28 C=4 P=8 f=111a rep=1 e2e=7.8328 kern=3.1162 exch=3.6807 
+qft            n=28 C=4 P=8 f=111a rep=2 e2e=7.8458 kern=3.1158 exch=3.7081 
+qft            n=28 C=4 P=8 f=111a rep=3 e2e=7.8131 kern=3.1200 exch=3.6800 maxerr=1.36e-19 1-F=3.52e-30
+qft            n=29 C=4 P=8 f=111a rep=0 e2e=14.9655 kern=6.6818 exch=6.6260 
+qft            n=29 C=4 P=8 f=111a rep=1 e2e=15.0622 kern=6.6818 exch=6.6329 
+qft            n=29 C=4 P=8 f=111a rep=2 e2e=15.0762 kern=6.6853 exch=6.7178 
+qft            n=29 C=4 P=8 f=111a rep=3 e2e=15.0190 kern=6.6821 exch=6.5869 maxerr=1.02e-19 1-F=3.96e-30
+rand10         n=28 C=4 P=8 f=111a rep=0 e2e=19.7537 kern=3.2598 exch=15.3644 
+rand10         n=28 C=4 P=8 f=111a rep=1 e2e=19.7917 kern=3.2591 exch=15.4041 
+rand10         n=28 C=4 P=8 f=111a rep=2 e2e=19.9954 kern=3.2604 exch=15.5857 
+rand10         n=28 C=4 P=8 f=111a rep=3 e2e=19.9194 kern=3.2581 exch=15.5283 maxerr=6.10e-19 1-F=3.67e-30
+rand10         n=29 C=4 P=8 f=111a rep=0 e2e=31.0580 kern=6.4231 exch=22.8423 
+rand10         n=29 C=4 P=8 f=111a rep=1 e2e=30.6637 kern=6.4234 exch=22.5653 
+rand10         n=29 C=4 P=8 f=111a rep=2 e2e=31.0984 kern=6.4246 exch=22.8205 
+rand10         n=29 C=4 P=8 f=111a rep=3 e2e=31.1191 kern=6.4243 exch=22.9077 maxerr=4.16e-19 1-F=3.68e-30
+qft            n=20 C=1 P=8 f=111a rep=0 e2e=0.1168 kern=0.0291 exch=0.0086 
+qft            n=20 C=1 P=8 f=111a rep=1 e2e=0.1035 kern=0.0290 exch=0.0043 
+qft            n=20 C=1 P=8 f=111a rep=2 e2e=0.1057 kern=0.0282 exch=0.0049 
+qft            n=20 C=1 P=8 f=111a rep=3 e2e=0.1037 kern=0.0281 exch=0.0046 
+qft            n=20 C=1 P=8 f=111a rep=4 e2e=0.1058 kern=0.0285 exch=0.0044 
+qft            n=20 C=1 P=8 f=111a rep=5 e2e=0.1032 kern=0.0299 exch=0.0044 maxerr=0.00e+00 1-F=0.00e+00
+qft            n=22 C=1 P=8 f=111a rep=0 e2e=0.2673 kern=0.1248 exch=0.0123 
+qft            n=22 C=1 P=8 f=111a rep=1 e2e=0.2448 kern=0.1277 exch=0.0122 
+qft            n=22 C=1 P=8 f=111a rep=2 e2e=0.2450 kern=0.1272 exch=0.0121 
+qft            n=22 C=1 P=8 f=111a rep=3 e2e=0.2415 kern=0.1271 exch=0.0119 
+qft            n=22 C=1 P=8 f=111a rep=4 e2e=0.2434 kern=0.1272 exch=0.0121 
+qft            n=22 C=1 P=8 f=111a rep=5 e2e=0.2421 kern=0.1268 exch=0.0121 maxerr=8.67e-19 1-F=2.15e-30
+qft            n=24 C=1 P=8 f=111a rep=0 e2e=0.8041 kern=0.5858 exch=0.0482 
+qft            n=24 C=1 P=8 f=111a rep=1 e2e=0.7990 kern=0.5845 exch=0.0473 
+qft            n=24 C=1 P=8 f=111a rep=2 e2e=0.8001 kern=0.5850 exch=0.0476 
+qft            n=24 C=1 P=8 f=111a rep=3 e2e=0.7955 kern=0.5850 exch=0.0472 
+qft            n=24 C=1 P=8 f=111a rep=4 e2e=0.8020 kern=0.5844 exch=0.0476 
+qft            n=24 C=1 P=8 f=111a rep=5 e2e=0.8075 kern=0.5862 exch=0.0477 maxerr=4.61e-19 1-F=2.45e-30
+qft            n=26 C=1 P=8 f=111a rep=0 e2e=3.2214 kern=2.7095 exch=0.1920 
+qft            n=26 C=1 P=8 f=111a rep=1 e2e=3.2508 kern=2.7094 exch=0.1904 
+qft            n=26 C=1 P=8 f=111a rep=2 e2e=3.2322 kern=2.7091 exch=0.1925 
+qft            n=26 C=1 P=8 f=111a rep=3 e2e=3.2628 kern=2.7090 exch=0.1919 
+qft            n=26 C=1 P=8 f=111a rep=4 e2e=3.2344 kern=2.7090 exch=0.1905 
+qft            n=26 C=1 P=8 f=111a rep=5 e2e=3.2656 kern=2.7088 exch=0.1892 maxerr=2.57e-19 1-F=3.15e-30
+qft            n=28 C=1 P=16 f=111a rep=0 e2e=13.7780 kern=12.1062 exch=0.8311 
+qft            n=28 C=1 P=16 f=111a rep=1 e2e=13.7512 kern=12.1073 exch=0.8469 
+qft            n=28 C=1 P=16 f=111a rep=2 e2e=13.7712 kern=12.1071 exch=0.8386 
+qft            n=28 C=1 P=16 f=111a rep=3 e2e=13.7693 kern=12.1071 exch=0.8382 
+qft            n=28 C=1 P=16 f=111a rep=4 e2e=13.7554 kern=12.1068 exch=0.8368 
+qft            n=28 C=1 P=16 f=111a rep=5 e2e=13.7633 kern=12.1070 exch=0.8381 maxerr=1.36e-19 1-F=3.52e-30
+ghz            n=20 C=1 P=8 f=111a rep=0 e2e=0.0287 kern=0.0034 exch=0.0005 
+ghz            n=20 C=1 P=8 f=111a rep=1 e2e=0.0323 kern=0.0031 exch=0.0005 
+ghz            n=20 C=1 P=8 f=111a rep=2 e2e=0.0258 kern=0.0030 exch=0.0004 
+ghz            n=20 C=1 P=8 f=111a rep=3 e2e=0.0232 kern=0.0029 exch=0.0004 
+ghz            n=20 C=1 P=8 f=111a rep=4 e2e=0.0255 kern=0.0034 exch=0.0004 
+ghz            n=20 C=1 P=8 f=111a rep=5 e2e=0.0231 kern=0.0029 exch=0.0004 maxerr=0.00e+00 1-F=0.00e+00
+ghz            n=22 C=1 P=8 f=111a rep=0 e2e=0.0415 kern=0.0117 exch=0.0010 
+ghz            n=22 C=1 P=8 f=111a rep=1 e2e=0.0415 kern=0.0115 exch=0.0014 
+ghz            n=22 C=1 P=8 f=111a rep=2 e2e=0.0414 kern=0.0118 exch=0.0014 
+ghz            n=22 C=1 P=8 f=111a rep=3 e2e=0.0437 kern=0.0117 exch=0.0014 
+ghz            n=22 C=1 P=8 f=111a rep=4 e2e=0.0425 kern=0.0117 exch=0.0014 
+ghz            n=22 C=1 P=8 f=111a rep=5 e2e=0.0449 kern=0.0117 exch=0.0015 maxerr=1.11e-16 1-F=1.23e-32
+ghz            n=24 C=1 P=8 f=111a rep=0 e2e=0.1274 kern=0.0504 exch=0.0052 
+ghz            n=24 C=1 P=8 f=111a rep=1 e2e=0.1315 kern=0.0514 exch=0.0052 
+ghz            n=24 C=1 P=8 f=111a rep=2 e2e=0.1316 kern=0.0510 exch=0.0052 
+ghz            n=24 C=1 P=8 f=111a rep=3 e2e=0.1325 kern=0.0508 exch=0.0051 
+ghz            n=24 C=1 P=8 f=111a rep=4 e2e=0.1366 kern=0.0509 exch=0.0052 
+ghz            n=24 C=1 P=8 f=111a rep=5 e2e=0.1301 kern=0.0505 exch=0.0052 maxerr=1.11e-16 1-F=1.23e-32
+ghz            n=26 C=1 P=8 f=111a rep=0 e2e=0.4407 kern=0.2024 exch=0.0203 
+ghz            n=26 C=1 P=8 f=111a rep=1 e2e=0.4416 kern=0.2018 exch=0.0203 
+ghz            n=26 C=1 P=8 f=111a rep=2 e2e=0.4628 kern=0.2016 exch=0.0203 
+ghz            n=26 C=1 P=8 f=111a rep=3 e2e=0.4323 kern=0.2019 exch=0.0123 
+ghz            n=26 C=1 P=8 f=111a rep=4 e2e=0.4579 kern=0.2019 exch=0.0203 
+ghz            n=26 C=1 P=8 f=111a rep=5 e2e=0.4720 kern=0.2018 exch=0.0187 maxerr=1.11e-16 1-F=1.23e-32
+ghz            n=28 C=1 P=16 f=111a rep=0 e2e=1.6181 kern=0.8457 exch=0.1062 
+ghz            n=28 C=1 P=16 f=111a rep=1 e2e=1.6299 kern=0.8456 exch=0.1063 
+ghz            n=28 C=1 P=16 f=111a rep=2 e2e=1.6440 kern=0.8455 exch=0.1063 
+ghz            n=28 C=1 P=16 f=111a rep=3 e2e=1.6405 kern=0.8456 exch=0.1063 
+ghz            n=28 C=1 P=16 f=111a rep=4 e2e=1.6613 kern=0.8456 exch=0.1059 
+ghz            n=28 C=1 P=16 f=111a rep=5 e2e=1.6530 kern=0.8456 exch=0.1064 maxerr=1.11e-16 1-F=1.23e-32
+rand10         n=20 C=1 P=8 f=111a rep=0 e2e=0.1650 kern=0.0427 exch=0.0086 
+rand10         n=20 C=1 P=8 f=111a rep=1 e2e=0.1665 kern=0.0426 exch=0.0111 
+rand10         n=20 C=1 P=8 f=111a rep=2 e2e=0.1705 kern=0.0422 exch=0.0149 
+rand10         n=20 C=1 P=8 f=111a rep=3 e2e=0.1694 kern=0.0412 exch=0.0141 
+rand10         n=20 C=1 P=8 f=111a rep=4 e2e=0.1705 kern=0.0426 exch=0.0141 
+rand10         n=20 C=1 P=8 f=111a rep=5 e2e=0.1700 kern=0.0425 exch=0.0133 maxerr=5.58e-18 1-F=2.42e-30
+rand10         n=22 C=1 P=8 f=111a rep=0 e2e=0.4012 kern=0.1608 exch=0.0639 
+rand10         n=22 C=1 P=8 f=111a rep=1 e2e=0.4095 kern=0.1643 exch=0.0688 
+rand10         n=22 C=1 P=8 f=111a rep=2 e2e=0.4004 kern=0.1624 exch=0.0687 
+rand10         n=22 C=1 P=8 f=111a rep=3 e2e=0.3924 kern=0.1616 exch=0.0657 
+rand10         n=22 C=1 P=8 f=111a rep=4 e2e=0.3997 kern=0.1623 exch=0.0649 
+rand10         n=22 C=1 P=8 f=111a rep=5 e2e=0.3991 kern=0.1615 exch=0.0682 maxerr=3.30e-18 1-F=2.76e-30
+rand10         n=24 C=1 P=8 f=111a rep=0 e2e=1.1968 kern=0.6894 exch=0.2618 
+rand10         n=24 C=1 P=8 f=111a rep=1 e2e=1.2336 kern=0.6900 exch=0.2872 
+rand10         n=24 C=1 P=8 f=111a rep=2 e2e=1.2059 kern=0.6896 exch=0.2727 
+rand10         n=24 C=1 P=8 f=111a rep=3 e2e=1.2157 kern=0.6896 exch=0.2737 
+rand10         n=24 C=1 P=8 f=111a rep=4 e2e=1.1883 kern=0.6888 exch=0.2567 
+rand10         n=24 C=1 P=8 f=111a rep=5 e2e=1.2208 kern=0.6881 exch=0.2878 maxerr=1.70e-18 1-F=3.12e-30
+rand10         n=26 C=1 P=8 f=111a rep=0 e2e=4.1258 kern=3.0001 exch=0.6890 
+rand10         n=26 C=1 P=8 f=111a rep=1 e2e=4.0481 kern=3.0001 exch=0.6471 
+rand10         n=26 C=1 P=8 f=111a rep=2 e2e=4.0875 kern=2.9999 exch=0.6532 
+rand10         n=26 C=1 P=8 f=111a rep=3 e2e=4.0508 kern=2.9994 exch=0.6403 
+rand10         n=26 C=1 P=8 f=111a rep=4 e2e=4.1399 kern=3.0000 exch=0.7046 
+rand10         n=26 C=1 P=8 f=111a rep=5 e2e=4.1247 kern=3.0003 exch=0.6933 maxerr=1.21e-18 1-F=3.39e-30
+rand10         n=28 C=1 P=16 f=111a rep=0 e2e=22.2221 kern=12.8616 exch=8.4288 
+rand10         n=28 C=1 P=16 f=111a rep=1 e2e=21.9885 kern=12.8622 exch=8.1958 
+rand10         n=28 C=1 P=16 f=111a rep=2 e2e=21.9532 kern=12.8618 exch=8.1306 
+rand10         n=28 C=1 P=16 f=111a rep=3 e2e=21.7468 kern=12.8603 exch=8.0256 
+rand10         n=28 C=1 P=16 f=111a rep=4 e2e=21.9255 kern=12.8623 exch=8.1519 
+rand10         n=28 C=1 P=16 f=111a rep=5 e2e=21.8497 kern=12.8626 exch=8.0915 maxerr=6.10e-19 1-F=3.67e-30
+qft            n=20 C=2 P=8 f=111a rep=0 e2e=0.1292 kern=0.0173 exch=0.0177 
+qft            n=20 C=2 P=8 f=111a rep=1 e2e=0.1138 kern=0.0171 exch=0.0150 
+qft            n=20 C=2 P=8 f=111a rep=2 e2e=0.1097 kern=0.0167 exch=0.0152 
+qft            n=20 C=2 P=8 f=111a rep=3 e2e=0.1092 kern=0.0169 exch=0.0136 
+qft            n=20 C=2 P=8 f=111a rep=4 e2e=0.1064 kern=0.0168 exch=0.0139 
+qft            n=20 C=2 P=8 f=111a rep=5 e2e=0.1062 kern=0.0165 exch=0.0134 maxerr=0.00e+00 1-F=0.00e+00
+qft            n=22 C=2 P=8 f=111a rep=0 e2e=0.2162 kern=0.0650 exch=0.0303 
+qft            n=22 C=2 P=8 f=111a rep=1 e2e=0.2118 kern=0.0684 exch=0.0296 
+qft            n=22 C=2 P=8 f=111a rep=2 e2e=0.2185 kern=0.0684 exch=0.0334 
+qft            n=22 C=2 P=8 f=111a rep=3 e2e=0.2190 kern=0.0676 exch=0.0309 
+qft            n=22 C=2 P=8 f=111a rep=4 e2e=0.2159 kern=0.0670 exch=0.0345 
+qft            n=22 C=2 P=8 f=111a rep=5 e2e=0.2173 kern=0.0673 exch=0.0339 maxerr=8.67e-19 1-F=2.15e-30
+qft            n=24 C=2 P=8 f=111a rep=0 e2e=0.5859 kern=0.2957 exch=0.0980 
+qft            n=24 C=2 P=8 f=111a rep=1 e2e=0.5631 kern=0.2936 exch=0.0888 
+qft            n=24 C=2 P=8 f=111a rep=2 e2e=0.5729 kern=0.2946 exch=0.0895 
+qft            n=24 C=2 P=8 f=111a rep=3 e2e=0.5819 kern=0.2939 exch=0.0979 
+qft            n=24 C=2 P=8 f=111a rep=4 e2e=0.5783 kern=0.2934 exch=0.0932 
+qft            n=24 C=2 P=8 f=111a rep=5 e2e=0.5931 kern=0.2938 exch=0.1023 maxerr=4.61e-19 1-F=2.45e-30
+qft            n=26 C=2 P=8 f=111a rep=0 e2e=2.0488 kern=1.3508 exch=0.3269 
+qft            n=26 C=2 P=8 f=111a rep=1 e2e=2.0294 kern=1.3496 exch=0.3274 
+qft            n=26 C=2 P=8 f=111a rep=2 e2e=2.0487 kern=1.3500 exch=0.3268 
+qft            n=26 C=2 P=8 f=111a rep=3 e2e=2.1062 kern=1.3513 exch=0.3529 
+qft            n=26 C=2 P=8 f=111a rep=4 e2e=2.0838 kern=1.3513 exch=0.3511 
+qft            n=26 C=2 P=8 f=111a rep=5 e2e=2.0856 kern=1.3506 exch=0.3375 maxerr=2.57e-19 1-F=3.15e-30
+qft            n=28 C=2 P=8 f=111a rep=0 e2e=8.4088 kern=6.2434 exch=1.2362 
+qft            n=28 C=2 P=8 f=111a rep=1 e2e=8.4779 kern=6.2451 exch=1.3043 
+qft            n=28 C=2 P=8 f=111a rep=2 e2e=8.4616 kern=6.2461 exch=1.2856 
+qft            n=28 C=2 P=8 f=111a rep=3 e2e=8.5366 kern=6.2443 exch=1.3055 
+qft            n=28 C=2 P=8 f=111a rep=4 e2e=8.4698 kern=6.2456 exch=1.2464 
+qft            n=28 C=2 P=8 f=111a rep=5 e2e=8.5526 kern=6.2451 exch=1.2829 maxerr=1.36e-19 1-F=3.52e-30
+ghz            n=20 C=2 P=8 f=111a rep=0 e2e=0.0376 kern=0.0028 exch=0.0074 
+ghz            n=20 C=2 P=8 f=111a rep=1 e2e=0.0386 kern=0.0023 exch=0.0084 
+ghz            n=20 C=2 P=8 f=111a rep=2 e2e=0.0379 kern=0.0026 exch=0.0084 
+ghz            n=20 C=2 P=8 f=111a rep=3 e2e=0.0409 kern=0.0030 exch=0.0081 
+ghz            n=20 C=2 P=8 f=111a rep=4 e2e=0.0397 kern=0.0027 exch=0.0076 
+ghz            n=20 C=2 P=8 f=111a rep=5 e2e=0.0407 kern=0.0028 exch=0.0083 maxerr=0.00e+00 1-F=0.00e+00
+ghz            n=22 C=2 P=8 f=111a rep=0 e2e=0.0588 kern=0.0067 exch=0.0152 
+ghz            n=22 C=2 P=8 f=111a rep=1 e2e=0.0572 kern=0.0065 exch=0.0133 
+ghz            n=22 C=2 P=8 f=111a rep=2 e2e=0.0581 kern=0.0067 exch=0.0148 
+ghz            n=22 C=2 P=8 f=111a rep=3 e2e=0.0550 kern=0.0066 exch=0.0148 
+ghz            n=22 C=2 P=8 f=111a rep=4 e2e=0.0573 kern=0.0073 exch=0.0159 
+ghz            n=22 C=2 P=8 f=111a rep=5 e2e=0.0597 kern=0.0070 exch=0.0166 maxerr=1.11e-16 1-F=1.23e-32
+ghz            n=24 C=2 P=8 f=111a rep=0 e2e=0.1610 kern=0.0236 exch=0.0539 
+ghz            n=24 C=2 P=8 f=111a rep=1 e2e=0.1678 kern=0.0238 exch=0.0617 
+ghz            n=24 C=2 P=8 f=111a rep=2 e2e=0.1817 kern=0.0240 exch=0.0680 
+ghz            n=24 C=2 P=8 f=111a rep=3 e2e=0.1763 kern=0.0236 exch=0.0652 
+ghz            n=24 C=2 P=8 f=111a rep=4 e2e=0.1774 kern=0.0238 exch=0.0597 
+ghz            n=24 C=2 P=8 f=111a rep=5 e2e=0.1727 kern=0.0238 exch=0.0620 maxerr=1.11e-16 1-F=1.23e-32
+ghz            n=26 C=2 P=8 f=111a rep=0 e2e=0.6154 kern=0.1025 exch=0.2402 
+ghz            n=26 C=2 P=8 f=111a rep=1 e2e=0.5927 kern=0.1020 exch=0.2272 
+ghz            n=26 C=2 P=8 f=111a rep=2 e2e=0.5415 kern=0.1020 exch=0.2154 
+ghz            n=26 C=2 P=8 f=111a rep=3 e2e=0.5602 kern=0.1018 exch=0.2161 
+ghz            n=26 C=2 P=8 f=111a rep=4 e2e=0.5765 kern=0.1021 exch=0.2198 
+ghz            n=26 C=2 P=8 f=111a rep=5 e2e=0.5852 kern=0.1028 exch=0.2307 maxerr=1.11e-16 1-F=1.23e-32
+ghz            n=28 C=2 P=8 f=111a rep=0 e2e=2.1164 kern=0.4470 exch=0.9009 
+ghz            n=28 C=2 P=8 f=111a rep=1 e2e=2.0914 kern=0.4470 exch=0.8262 
+ghz            n=28 C=2 P=8 f=111a rep=2 e2e=2.1296 kern=0.4467 exch=0.8566 
+ghz            n=28 C=2 P=8 f=111a rep=3 e2e=2.1767 kern=0.4474 exch=0.8651 
+ghz            n=28 C=2 P=8 f=111a rep=4 e2e=2.0398 kern=0.4468 exch=0.7809 
+ghz            n=28 C=2 P=8 f=111a rep=5 e2e=2.0432 kern=0.4468 exch=0.8125 maxerr=1.11e-16 1-F=1.23e-32
+rand10         n=20 C=2 P=8 f=111a rep=0 e2e=0.2208 kern=0.0298 exch=0.0560 
+rand10         n=20 C=2 P=8 f=111a rep=1 e2e=0.2230 kern=0.0296 exch=0.0560 
+rand10         n=20 C=2 P=8 f=111a rep=2 e2e=0.2238 kern=0.0298 exch=0.0525 
+rand10         n=20 C=2 P=8 f=111a rep=3 e2e=0.2154 kern=0.0298 exch=0.0553 
+rand10         n=20 C=2 P=8 f=111a rep=4 e2e=0.2193 kern=0.0298 exch=0.0549 
+rand10         n=20 C=2 P=8 f=111a rep=5 e2e=0.2213 kern=0.0294 exch=0.0566 maxerr=5.58e-18 1-F=2.42e-30
+rand10         n=22 C=2 P=8 f=111a rep=0 e2e=0.3679 kern=0.0863 exch=0.1012 
+rand10         n=22 C=2 P=8 f=111a rep=1 e2e=0.3812 kern=0.0910 exch=0.1117 
+rand10         n=22 C=2 P=8 f=111a rep=2 e2e=0.3905 kern=0.0913 exch=0.1202 
+rand10         n=22 C=2 P=8 f=111a rep=3 e2e=0.4187 kern=0.0923 exch=0.1382 
+rand10         n=22 C=2 P=8 f=111a rep=4 e2e=0.4113 kern=0.0936 exch=0.1316 
+rand10         n=22 C=2 P=8 f=111a rep=5 e2e=0.4085 kern=0.0923 exch=0.1295 maxerr=3.30e-18 1-F=2.76e-30
+rand10         n=24 C=2 P=8 f=111a rep=0 e2e=1.1680 kern=0.3571 exch=0.5501 
+rand10         n=24 C=2 P=8 f=111a rep=1 e2e=1.1853 kern=0.3586 exch=0.5480 
+rand10         n=24 C=2 P=8 f=111a rep=2 e2e=1.2724 kern=0.3587 exch=0.6387 
+rand10         n=24 C=2 P=8 f=111a rep=3 e2e=1.2347 kern=0.3583 exch=0.6109 
+rand10         n=24 C=2 P=8 f=111a rep=4 e2e=1.2463 kern=0.3587 exch=0.6086 
+rand10         n=24 C=2 P=8 f=111a rep=5 e2e=1.2281 kern=0.3576 exch=0.6001 maxerr=1.70e-18 1-F=3.12e-30
+rand10         n=26 C=2 P=8 f=111a rep=0 e2e=5.0404 kern=1.5013 exch=3.0784 
+rand10         n=26 C=2 P=8 f=111a rep=1 e2e=5.0918 kern=1.5014 exch=3.1008 
+rand10         n=26 C=2 P=8 f=111a rep=2 e2e=5.0244 kern=1.5013 exch=3.0446 
+rand10         n=26 C=2 P=8 f=111a rep=3 e2e=5.1276 kern=1.5010 exch=3.1350 
+rand10         n=26 C=2 P=8 f=111a rep=4 e2e=5.0968 kern=1.5026 exch=3.0999 
+rand10         n=26 C=2 P=8 f=111a rep=5 e2e=5.1491 kern=1.5012 exch=3.1614 maxerr=1.21e-18 1-F=3.39e-30
+rand10         n=28 C=2 P=8 f=111a rep=0 e2e=18.4495 kern=6.4392 exch=11.0415 
+rand10         n=28 C=2 P=8 f=111a rep=1 e2e=18.1156 kern=6.4421 exch=10.7279 
+rand10         n=28 C=2 P=8 f=111a rep=2 e2e=18.0661 kern=6.4413 exch=10.6700 
+rand10         n=28 C=2 P=8 f=111a rep=3 e2e=18.4911 kern=6.4417 exch=11.0286 
+rand10         n=28 C=2 P=8 f=111a rep=4 e2e=18.7749 kern=6.4427 exch=11.3455 
+rand10         n=28 C=2 P=8 f=111a rep=5 e2e=18.7566 kern=6.4429 exch=11.3327 maxerr=6.10e-19 1-F=3.67e-30
+qft            n=26 C=1 P=8 f=111a rep=0 e2e=3.2336 kern=2.7100 exch=0.1907 
+qft            n=26 C=1 P=8 f=111a rep=1 e2e=3.2669 kern=2.7087 exch=0.1897 
+qft            n=26 C=1 P=8 f=111a rep=2 e2e=3.2144 kern=2.7086 exch=0.1903 
+qft            n=26 C=1 P=8 f=111a rep=3 e2e=3.2660 kern=2.7093 exch=0.1912 maxerr=2.57e-19 1-F=3.15e-30
+qft            n=27 C=1 P=8 f=111a rep=0 e2e=6.7189 kern=5.8483 exch=0.3807 
+qft            n=27 C=1 P=8 f=111a rep=1 e2e=6.7592 kern=5.8474 exch=0.3803 
+qft            n=27 C=1 P=8 f=111a rep=2 e2e=6.7170 kern=5.8484 exch=0.3860 
+qft            n=27 C=1 P=8 f=111a rep=3 e2e=6.7213 kern=5.8475 exch=0.3830 maxerr=1.90e-19 1-F=3.40e-30
+rand10         n=26 C=1 P=8 f=111a rep=0 e2e=4.1375 kern=3.0002 exch=0.7003 
+rand10         n=26 C=1 P=8 f=111a rep=1 e2e=4.0353 kern=3.0002 exch=0.6246 
+rand10         n=26 C=1 P=8 f=111a rep=2 e2e=4.0577 kern=3.0005 exch=0.6378 
+rand10         n=26 C=1 P=8 f=111a rep=3 e2e=4.0485 kern=3.0000 exch=0.6360 maxerr=1.21e-18 1-F=3.39e-30
+rand10         n=27 C=1 P=8 f=111a rep=0 e2e=8.2265 kern=5.9411 exch=1.7081 
+rand10         n=27 C=1 P=8 f=111a rep=1 e2e=8.2345 kern=5.9433 exch=1.7280 
+rand10         n=27 C=1 P=8 f=111a rep=2 e2e=8.2079 kern=5.9399 exch=1.6980 
+rand10         n=27 C=1 P=8 f=111a rep=3 e2e=8.2318 kern=5.9411 exch=1.7320 maxerr=8.16e-19 1-F=3.45e-30
+qft            n=27 C=2 P=8 f=111a rep=0 e2e=4.2070 kern=2.9031 exch=0.6727 
+qft            n=27 C=2 P=8 f=111a rep=1 e2e=4.1828 kern=2.9020 exch=0.6879 
+qft            n=27 C=2 P=8 f=111a rep=2 e2e=4.2379 kern=2.9016 exch=0.6497 
+qft            n=27 C=2 P=8 f=111a rep=3 e2e=4.1920 kern=2.9020 exch=0.6494 maxerr=1.90e-19 1-F=3.40e-30
+qft            n=28 C=2 P=8 f=111a rep=0 e2e=8.5098 kern=6.2452 exch=1.3137 
+qft            n=28 C=2 P=8 f=111a rep=1 e2e=8.4753 kern=6.2449 exch=1.3280 
+qft            n=28 C=2 P=8 f=111a rep=2 e2e=8.5027 kern=6.2449 exch=1.3193 
+qft            n=28 C=2 P=8 f=111a rep=3 e2e=8.5094 kern=6.2442 exch=1.2848 maxerr=1.36e-19 1-F=3.52e-30
+rand10         n=27 C=2 P=8 f=111a rep=0 e2e=6.2002 kern=3.0040 exch=2.5506 
+rand10         n=27 C=2 P=8 f=111a rep=1 e2e=6.3425 kern=3.0022 exch=2.6436 
+rand10         n=27 C=2 P=8 f=111a rep=2 e2e=6.3881 kern=3.0035 exch=2.6991 
+rand10         n=27 C=2 P=8 f=111a rep=3 e2e=6.4763 kern=3.0024 exch=2.7482 maxerr=8.16e-19 1-F=3.45e-30
+rand10         n=28 C=2 P=8 f=111a rep=0 e2e=18.4426 kern=6.4473 exch=11.0117 
+rand10         n=28 C=2 P=8 f=111a rep=1 e2e=18.2546 kern=6.4404 exch=10.8037 
+rand10         n=28 C=2 P=8 f=111a rep=2 e2e=18.2704 kern=6.4434 exch=10.8918 
+rand10         n=28 C=2 P=8 f=111a rep=3 e2e=18.6292 kern=6.4423 exch=11.1731 maxerr=6.10e-19 1-F=3.67e-30

@@ -1,0 +1,95 @@
+[2026-10-08T14:29:00+05:30] campaign4 (wide gate compiler, commit be265a8) started
+[2026-10-08T14:29:00+05:30] stage haar4 start
+[2026-10-08T14:42:36+05:30] haar/haar_4c exit 1
+[2026-10-08T14:42:36+05:30] stage haar4 end
+[2026-10-08T14:42:36+05:30] CAMPAIGN4_DONE
+[2026-10-08T14:44:22+05:30] campaign4 (wide gate compiler, commit 092288f) started
+[2026-10-08T14:44:22+05:30] stage main4rest start
+[2026-10-08T15:33:27+05:30] main/grover_4c exit 130
+[2026-10-08T15:33:27+05:30] stage main4rest end
+[2026-10-08T15:33:27+05:30] stage haar4 start
+[2026-10-08T16:23:41+05:30] haar/haar_4c exit 130
+[2026-10-08T16:23:41+05:30] stage haar4 end
+[2026-10-08T16:23:41+05:30] stage ablation4 start
+[2026-10-08T16:30:42+05:30] ablation/flags_4c exit 1
+[2026-10-08T16:31:37+05:30] ablation/flags_grover_4c exit 130
+[2026-10-08T17:08:03+05:30] ablation/ghz_variants_4c exit 0
+[2026-10-08T17:08:03+05:30] stage ablation4 end
+[2026-10-08T17:08:03+05:30] stage part4 start
+[2026-10-08T17:15:16+05:30] part/default_4c exit 0
+[2026-10-08T17:22:34+05:30] part/low01_4c exit 0
+[2026-10-08T17:26:27+05:30] part/default_grover_4c exit 0
+[2026-10-08T17:27:33+05:30] part/low01_grover_4c exit 1
+[2026-10-08T17:27:33+05:30] stage part4 end
+[2026-10-08T17:27:33+05:30] stage shor4 start
+[2026-10-08T17:35:29+05:30] shor/shor15_4c exit 0
+[2026-10-08T17:43:09+05:30] shor/qpe_4c exit 0
+[2026-10-08T17:43:09+05:30] stage shor4 end
+[2026-10-08T17:43:09+05:30] stage energy4 start
+[2026-10-08T18:22:51+05:30] energy/loop_4c exit 0
+[2026-10-08T18:22:51+05:30] stage energy4 end
+[2026-10-08T18:22:51+05:30] stage micro4 start
+[2026-10-08T18:25:02+05:30] micro engine exit 0
+[2026-10-08T18:25:42+05:30] stage micro4 end
+[2026-10-08T18:25:42+05:30] stage host4 start
+[2026-10-08T18:36:31+05:30] host engine4c cores 4 exit 0
+[2026-10-08T18:46:09+05:30] host engine4c cores 8 exit 0
+[2026-10-08T18:50:59+05:30] host engine4c cores 16 exit 0
+[2026-10-08T18:53:23+05:30] host engine4c cores 64 exit 0
+[2026-10-08T18:55:48+05:30] host engine4c cores 256 exit 0
+[2026-10-08T18:55:48+05:30] stage host4 end
+[2026-10-08T18:55:48+05:30] stage scaling12 start
+[2026-10-08T19:03:34+05:30] scaling/strong_1c exit 0
+[2026-10-08T19:10:55+05:30] scaling/strong_2c exit 0
+[2026-10-08T19:13:43+05:30] scaling/weak_1c exit 0
+[2026-10-08T19:19:21+05:30] scaling/weak_2c exit 0
+[2026-10-08T19:19:21+05:30] stage scaling12 end
+[2026-10-08T19:19:21+05:30] stage ablation2 start
+[2026-10-08T20:04:10+05:30] ablation/flags_2c exit 0
+[2026-10-08T21:02:42+05:30] ablation/flags_grover_2c exit 0
+[2026-10-08T21:08:04+05:30] ablation/ghz_variants_2c exit 0
+[2026-10-08T21:08:04+05:30] stage ablation2 end
+[2026-10-08T21:08:04+05:30] stage part2 start
+[2026-10-08T21:09:12+05:30] part/default_2c exit 0
+[2026-10-08T21:10:21+05:30] part/low01_2c exit 0
+[2026-10-08T21:11:37+05:30] part/default_grover_2c exit 0
+[2026-10-08T21:12:56+05:30] part/low01_grover_2c exit 0
+[2026-10-08T21:12:56+05:30] stage part2 end
+[2026-10-08T21:12:56+05:30] stage shor2 start
+[2026-10-08T21:14:11+05:30] shor/shor15_2c exit 0
+[2026-10-08T21:17:13+05:30] shor/qpe_2c exit 0
+[2026-10-08T21:17:13+05:30] stage shor2 end
+[2026-10-08T21:17:13+05:30] stage host2 start
+[2026-10-08T21:21:16+05:30] host engine2c cores 4 exit 0
+[2026-10-08T21:29:03+05:30] host baseline4c cores 4 exit 0
+[2026-10-08T21:32:03+05:30] host engine2c cores 8 exit 0
+[2026-10-08T21:39:03+05:30] host baseline4c cores 8 exit 0
+[2026-10-08T21:40:54+05:30] host engine2c cores 16 exit 0
+[2026-10-08T21:47:36+05:30] host baseline4c cores 16 exit 0
+[2026-10-08T21:49:03+05:30] host engine2c cores 64 exit 0
+[2026-10-08T21:55:25+05:30] host baseline4c cores 64 exit 0
+[2026-10-08T21:56:49+05:30] host engine2c cores 256 exit 0
+[2026-10-08T22:03:08+05:30] host baseline4c cores 256 exit 0
+[2026-10-08T22:03:08+05:30] stage host2 end
+[2026-10-08T22:03:08+05:30] stage energy12 start
+[2026-10-08T22:14:00+05:30] energy/loop_1c exit 0
+[2026-10-08T22:23:32+05:30] energy/loop_2c exit 0
+[2026-10-08T22:23:32+05:30] stage energy12 end
+[2026-10-08T22:23:32+05:30] stage baseline start
+[2026-10-09T01:31:04+05:30] baseline/v06_batched exit 0
+[2026-10-09T02:11:13+05:30] baseline/v06_pergate exit 0
+[2026-10-09T02:18:21+05:30] baseline/v06_grover exit 0
+[2026-10-09T02:25:12+05:30] baseline/v06_haar exit 0
+[2026-10-10T00:11:05+05:30] baseline/v06_large exit 1
+[2026-10-10T00:11:05+05:30] stage baseline end
+[2026-10-10T00:11:05+05:30] stage microbl start
+[2026-10-10T01:52:02+05:30] micro baseline exit 0
+[2026-10-10T01:52:02+05:30] stage microbl end
+[2026-10-10T01:52:02+05:30] stage diagabl start
+[2026-10-10T01:59:36+05:30] baseline/v06_diag_on exit 0
+[2026-10-10T02:07:19+05:30] baseline/v06_diag_off exit 0
+[2026-10-10T02:07:19+05:30] stage diagabl end
+[2026-10-10T02:07:19+05:30] stage max31 start
+[2026-10-10T02:22:14+05:30] main/max31_4c exit 0
+[2026-10-10T02:22:14+05:30] stage max31 end
+[2026-10-10T02:22:14+05:30] CAMPAIGN4_DONE

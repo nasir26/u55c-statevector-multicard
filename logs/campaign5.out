@@ -1,0 +1,12 @@
+[2026-10-10T02:22:23+05:30] campaign5 (follow up, commit c05b8c7) started
+[2026-10-10T02:22:23+05:30] stage abl4fix start
+[2026-10-10T12:08:14+05:30] ablation/flags_4c exit 0
+[2026-10-10T13:53:54+05:30] ablation/flags_grover_4c exit 0
+[2026-10-10T13:56:05+05:30] part/low01_grover_4c exit 0
+[2026-10-10T13:56:05+05:30] stage abl4fix end
+[2026-10-10T13:56:05+05:30] stage iqft4 start
+[2026-10-10T14:03:17+05:30] main/large_iqft_4c exit 0
+[2026-10-10T14:06:08+05:30] main/grover16_4c exit 0
+[2026-10-10T14:29:19+05:30] haar/haar_4c_part2 exit 0
+[2026-10-10T14:29:19+05:30] stage iqft4 end
+[2026-10-10T14:29:19+05:30] CAMPAIGN5_DONE
