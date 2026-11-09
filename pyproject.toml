@@ -1,0 +1,16 @@
+[project]
+name = "u55c-statevector-multicard"
+version = "1.0.0"
+description = "HLS statevector quantum circuit simulator across four AMD Alveo U55C cards (complex128)"
+authors = [{ name = "Nasir Ali" }]
+requires-python = ">=3.8"
+readme = "README.md"
+# License: pending, see LICENSE_PENDING.md.
+
+[tool.ruff]
+line-length = 120
+target-version = "py38"
+extend-exclude = ["envs", "build", "history", "baseline"]   # history and baseline: the submitted design, kept unchanged
+
+[tool.ruff.lint]
+select = ["E9", "F63", "F7", "F82"]   # syntax errors, invalid comparisons, statement errors, undefined names
