@@ -1,0 +1,94 @@
+%% Multi-FPGA Distributed Quantum Circuit Simulation
+%% Author: Nasir Ali, C-DAC Noida
+
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}
+\pdfgentounicode=1
+\input{glyphtounicode}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{amsthm}
+\usepackage[title]{appendix}
+\usepackage{xcolor}
+\usepackage{textcomp}
+\usepackage{manyfoot}
+\usepackage{booktabs}
+\usepackage[utf8]{inputenc}
+\usepackage{algorithm}
+\usepackage{algorithmicx}
+\usepackage{algpseudocode}
+\usepackage{array}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\usepackage{url}
+
+% bitwise operators as explicit math symbols (they survive text extraction of the PDF)
+\newcommand{\band}{\mathbin{\&}}
+\newcommand{\bor}{\mathbin{|}}
+\newcommand{\shr}{\mathbin{\gg}}
+\newcommand{\shl}{\mathbin{\ll}}
+\newcommand{\PENDING}[1]{\textcolor{red}{[PENDING: #1]}}
+
+\input{../generated/macros.tex}
+
+\theoremstyle{thmstyleone}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{thmstylethree}
+\newtheorem{definition}{Definition}
+
+\raggedbottom
+
+\begin{document}
+
+\title[Multi-FPGA Quantum Circuit Simulation]{Multi-FPGA Quantum Circuit Simulation: A Distributed Statevector Architecture on Four Xilinx Alveo U55C Accelerators}
+
+\author*[1]{\fnm{Nasir} \sur{Ali}}
+
+\affil*[1]{\orgdiv{Embedded Systems Division},
+           \orgname{Centre for Development of Advanced Computing},
+           \orgaddress{\city{Noida}, \postcode{201307}, \country{India}}}
+
+\abstract{\input{sections/abstract.tex}}
+
+\keywords{Multi-FPGA, Quantum circuit simulation, Distributed statevector, HBM2, Alveo U55C, Quantum Fourier transform,
+Complex128 precision}
+
+\maketitle
+
+\input{sections/introduction.tex}
+\input{sections/related.tex}
+\input{sections/architecture.tex}
+\input{sections/host.tex}
+\input{sections/algorithms.tex}
+\input{sections/methodology.tex}
+\input{sections/results.tex}
+\input{sections/discussion.tex}
+\input{sections/limitations.tex}
+\input{sections/conclusions.tex}
+
+\backmatter
+
+\bmhead{Acknowledgments}
+This work was funded by the Ministry of Electronics and Information Technology (MeitY), Government of India. The
+research was conducted at the C-DAC Noida Centre under the supervision of Mr. Abhishek Tiwari, Scientist F, Embedded
+Systems Division, C-DAC Noida. We thank the developers of Qiskit and of the open FPGA tooling on which this study
+depends.
+
+\section*{Declarations}
+
+\textbf{Funding.} This work was funded by the Ministry of Electronics and Information Technology (MeitY), Government of India.
+
+\textbf{Conflict of interest.} The author declares no competing interests.
+
+\textbf{Data availability.} The raw measurement records that support the findings of this study (one JSON file per
+campaign with timestamps, code commit, bitstream hashes and card identifiers), the benchmark circuits in OpenQASM and
+the scripts that generate every table and figure from them are available from the corresponding author on reasonable
+request.
+
+\textbf{Author contribution.} N.~Ali designed and implemented the HLS kernels, the host runtime and compiler and the
+benchmark suite, carried out the measurements and wrote the manuscript.
+
+\bibliography{references}
+
+\end{document}

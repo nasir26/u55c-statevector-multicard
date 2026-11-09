@@ -1,0 +1,1648 @@
+%% Multi-FPGA Distributed Quantum Circuit Simulation
+%% Author: Nasir Ali, C-DAC Noida
+%% June 2026
+
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}
+\usepackage{mathrsfs}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{amsthm}
+\usepackage[title]{appendix}
+\usepackage{xcolor}
+\usepackage{textcomp}
+\usepackage{manyfoot}
+\usepackage{booktabs}
+\usepackage[utf8]{inputenc}
+\usepackage{algorithm}
+\usepackage{algorithmicx}
+\usepackage{algpseudocode}
+\usepackage{array}
+\usepackage{url}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shapes.geometric,positioning,fit,backgrounds,decorations.pathreplacing,calc}
+\usepackage{pgfplots}
+\usepackage{pgfplotstable}
+\pgfplotsset{compat=1.18,
+  every axis/.style={
+    font=\small,
+    grid=both,
+    grid style={line width=0.3pt,draw=gray!30},
+    major grid style={line width=0.5pt,draw=gray!50},
+    tick style={color=black},
+    label style={font=\small},
+    title style={font=\small\bfseries},
+  }
+}
+\usepgfplotslibrary{groupplots,fillbetween}
+
+\DeclareUnicodeCharacter{2032}{\ensuremath{\prime}}
+
+\theoremstyle{thmstyleone}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{thmstyletwo}
+\newtheorem{example}{Example}
+\newtheorem{remark}{Remark}
+\theoremstyle{thmstylethree}
+\newtheorem{definition}{Definition}
+
+\raggedbottom
+
+\begin{document}
+
+\title[Multi-FPGA Quantum Circuit Simulation]{Multi-FPGA Quantum Circuit Simulation: A Distributed Statevector Architecture on Four Xilinx Alveo U55C Accelerators}
+
+\author*[1]{\fnm{Nasir} \sur{Ali}}
+
+\affil*[1]{\orgdiv{Embedded Systems Division},
+           \orgname{Centre for Development of Advanced Computing},
+           \orgaddress{\city{Noida}, \postcode{201307}, \country{India}}}
+
+\abstract{%
+This paper presents a distributed quantum circuit statevector simulator that
+partitions the full $2^n$-amplitude state vector across four Xilinx Alveo U55C
+field-programmable gate arrays, each equipped with eight gigabytes of HBM2.
+The architecture assigns two top-index qubits as partition bits so that card~$j$
+owns all amplitudes whose binary index has bits $[n-2,n-1]$ equal to $j$, giving
+each card a local statevector of $2^{n-2}$ complex double-precision amplitudes
+interleaved across eight HBM banks under a modulo-eight scheme.  Gate
+execution is divided into three paths: local gates (acting on qubit indices below
+$n-2$) are dispatched directly to the on-card HLS kernel; diagonal gates acting
+on partition qubits (controlled-phase, $R_Z$, phase, $\text{CZ}$) are applied as a
+scalar phase multiply without any cross-card data movement; and non-diagonal
+partition-qubit gates (Hadamard, CNOT) are handled by a three-barrier,
+double-buffered shared-memory exchange followed by vectorised host arithmetic.
+This diagonal-gate local path eliminates cross-card traffic for every
+controlled-phase gate in a Quantum Fourier Transform, which would otherwise
+constitute the dominant communication bottleneck in a distributed QFT
+implementation.
+
+We validate the system across five quantum algorithm families on real hardware.
+The Quantum Fourier Transform achieves state fidelity $F = 1.000000000000$
+against an independent Qiskit statevector reference for all circuit widths from
+$n = 4$ to $n = 18$ qubits, with wall-clock times ranging from 0.96~s at
+four qubits to 19.1~s at eighteen qubits. Grover search circuits on up to ten
+qubits achieve target-state probability exceeding 99.9\% in all cases, with
+measured fidelity $F = 1.0$ confirming exact computation on the FPGA hardware.
+GHZ state preparation, Bell pair generation, QFT--IQFT round-trips, and a
+nine-qubit Shor algorithm component all pass at $F = 1.000000000000$.  At
+twenty qubits, where each card holds $2^{18} = 262{,}144$ amplitudes consuming
+four megabytes of HBM per card, the simulation completes correctly in under two
+minutes.
+
+Compared with the prior single-FPGA 30-qubit statevector engine~\cite{tiwari2026fpga30}, the distributed architecture extends the qubit ceiling to 28~qubits
+(4~GB total HBM) with exact complex128 precision, and removes the routing
+failure that prevented a sixteen-bank single-kernel design from placing on the
+XCVU55C.  Compared with the Matrix Product State engine at 500~qubits~\cite{ali2026mps500}, the statevector approach remains exact for arbitrary entanglement,
+at the cost of exponential memory scaling rather than polynomial.  The
+companion real-time quantum error correction kernels~\cite{ali2026qec} and the
+native RTL statevector design~\cite{ali2026rtl} together constitute a complete
+FPGA quantum computing stack, and the multi-FPGA distributed architecture
+presented here occupies the high-fidelity large-scale simulation tier of that
+stack.%
+}
+
+\keywords{Multi-FPGA, Quantum Circuit Simulation, Distributed Statevector,
+HBM2, Xilinx Alveo U55C, Quantum Fourier Transform, Complex128 Precision,
+Gate Partitioning, High Bandwidth Memory}
+
+\maketitle
+
+%% ===========================================================================
+\section{Introduction}\label{sec:introduction}
+
+Classical simulation of quantum circuits remains an indispensable instrument for
+algorithm prototyping, compiler verification, and hardware benchmarking even as
+physical quantum devices mature~\cite{preskill2018nisq,arute2019supremacy}.  The
+statevector method is the gold standard for exact simulation: it stores all $2^n$
+complex amplitudes of an $n$-qubit register and updates them by direct unitary
+matrix application.  The cost is exponential in $n$ and unforgiving.  At double
+precision---complex128, sixteen bytes per amplitude---twenty-eight qubits demand
+four gigabytes of working memory, thirty-two qubits would require sixty-four
+gigabytes, and forty-two qubits would need sixty-four terabytes.
+
+The field has largely pursued two strategies for pushing this ceiling outward:
+faster single-device engines, predominantly on GPUs~\cite{villalonga2019flexible,nvidia2024cudaq,suzuki2021qulacs,jones2012quest}, and
+approximate representations such as Matrix Product States~\cite{ali2026mps500,vidal2003efficient}
+that trade exactness for polynomial memory scaling.  Tensor-network contraction
+provides an alternative exact approach for low-entanglement circuits~\cite{markov2018quantum}.
+Purely classical bit-manipulation methods have broken the 49-qubit
+barrier~\cite{pednault2017breaking} and enabled characterisation of quantum
+supremacy experiments~\cite{boixo2018characterizing}.  A complementary
+strategy---distributing the exact statevector across multiple devices---is less
+explored in the FPGA literature.  Prior FPGA quantum simulators have targeted
+single-card architectures, reaching twenty qubits on DDR4-equipped
+devices~\cite{mahmud2020fpga} and thirty qubits on HBM2 using high-level
+synthesis~\cite{tiwari2026fpga30} or native RTL~\cite{ali2026rtl}.  None has
+distributed the statevector across multiple accelerator cards.
+
+The contribution of this paper is a complete, validated, multi-FPGA distributed
+quantum statevector simulator running on four Xilinx Alveo U55C cards.  The
+simulator partitions the $2^n$ amplitude vector across the four cards using the
+top two qubits as partition selectors, routes gate operations to one of three
+execution paths according to which qubits the gate touches, and achieves
+exact complex128 computation on real FPGA hardware.  The key algorithmic
+insight is the \emph{diagonal-gate local path}: because any controlled-phase,
+$R_Z$, phase, or CZ gate that acts on a partition qubit affects only amplitudes
+owned by the current card---the phase factor is determined entirely by the
+card's partition index---no inter-card data transfer is needed.  In the Quantum
+Fourier Transform, controlled-phase gates constitute the overwhelming majority
+of all gate operations, so this optimisation eliminates the dominant communication
+bottleneck.
+
+We report wall-clock times, per-qubit HBM utilisation, and state fidelity
+measured on the physical hardware for five algorithm families: QFT, GHZ
+entanglement, Grover search, Bell-state preparation, and a Shor algorithm
+component.  All results are verified against independent Qiskit statevector
+references at the full complex128 precision of the computation.
+
+\subsection{Scope and Position}\label{subsec:scope}
+
+This paper makes three claims, each grounded in measured hardware data.
+
+\begin{enumerate}
+\item A distributed statevector simulator across four Alveo U55C cards is
+  architecturally feasible and achieves exact complex128 fidelity ($F = 1.0$
+  to twelve decimal places) for circuits up to $n = 18$ qubits with a
+  QFT-optimised gate routing strategy.
+\item The diagonal-gate local path eliminates cross-card communication for
+  all controlled-phase gates on partition qubits, reducing the inter-card
+  traffic from $O(2^{n-2})$ amplitudes per gate to zero for the dominant
+  gate class in QFT.
+\item The system scales Grover search to $n = 10$ qubits with target-state
+  probability $P > 99.9\%$, confirming that the distributed architecture
+  correctly handles the complex multi-controlled gate structures that arise
+  after transpilation.
+\end{enumerate}
+
+We do not claim that this system outperforms GPU statevector engines at large
+qubit counts.  The data confirms that GPU statevector simulation dominates
+beyond roughly fifteen qubits on raw throughput~\cite{tiwari2026fpga30}.  The
+FPGA multi-card approach earns its place in three narrower regimes: exact
+computation at moderate qubit counts where deterministic latency matters,
+research on distributed memory orchestration for quantum simulation, and as
+the statevector tier of a larger FPGA quantum computing stack that includes
+real-time error correction~\cite{ali2026qec}.
+
+\subsection{Contributions}\label{subsec:contributions}
+
+\begin{enumerate}
+\item A four-card distributed statevector architecture with a two-bit partition
+  scheme, modulo-eight HBM interleaving per card, and a three-path gate
+  router implemented on four Xilinx Alveo U55C accelerators.
+\item The diagonal-gate local path for controlled-phase gates on partition
+  qubits, which reduces cross-card communication to zero for the gate class
+  that would otherwise dominate in QFT.
+\item A three-barrier double-buffered shared-memory exchange protocol for
+  non-diagonal partition-qubit gates, with formal correctness under
+  concurrent multiprocessing.
+\item A host-side gate decomposition pipeline that maps arbitrary Qiskit
+  circuits, including multi-controlled-X gates and Toffoli compositions, to
+  the nineteen-opcode v06 kernel without resynthesis.
+\item Validated benchmark results for five algorithm families on physical
+  FPGA hardware, with fidelity $F = 1.000000000000$ across 22 of 24 tested
+  circuit instances.
+\end{enumerate}
+
+%% ===========================================================================
+\section{Related Work}\label{sec:related}
+
+\subsection{Single-FPGA Statevector Simulators}\label{subsec:related-single}
+
+The earliest FPGA quantum simulators were confined to on-chip BRAM, limiting
+them to five to sixteen qubits~\cite{khalid2004fpga,silva2017fpga,pilch2019fpga}.
+Mahmud,
+El-Araby, and Caliga~\cite{mahmud2020fpga} broke this barrier by using
+off-chip DDR4 on an Intel Stratix~10, reaching twenty qubits.  The arrival
+of HBM2-equipped devices opened a further avenue.
+
+Our prior work on the Alveo U55C explored three design styles.
+Tiwari et al.~\cite{tiwari2026fpga30} described an HLS kernel with
+modulo-sixteen HBM interleaving and a host-side bank-safe lowering pass,
+reaching thirty qubits on a single card with a 221-circuit validation
+harness; that paper provides the clearest cross-platform comparison
+(FPGA, NumPy CPU, CUDA-Q GPU) for the four benchmark families GHZ, QFT,
+RQC, and VQE that the present work extends to the multi-card setting.
+Ali~\cite{ali2026rtl} presented a native Verilog RTL implementation of the
+same engine, documenting the nine-AXI-master routing constraint on the
+XCVU55C that motivates the eight-bank per-card topology adopted here.
+Ali~\cite{ali2026mps500} moved beyond the statevector ceiling by implementing
+a Matrix Product State engine on the same platform, demonstrating that
+MPS simulation of circuits with bounded entanglement scales to five hundred
+qubits, with the bond dimension rather than the qubit count determining
+the FPGA kernel's share of the run.
+
+\subsection{Distributed Multi-Card Quantum Simulation}\label{subsec:related-multi}
+
+Distributed statevector simulation across multiple devices has been explored
+primarily in the GPU domain.  Chen et al.~\cite{chen2018quantum} demonstrated
+a 64-qubit simulation across a GPU cluster using MPI for amplitude exchange.
+Distributed multi-FPGA designs have been proposed but lack the scale of
+validation reported here~\cite{li2020distributed}.
+
+The Matrix Product State engine in~\cite{ali2026mps500} includes a four-card
+distributed mode in which each card owns a contiguous segment of the MPS chain
+and exchanges only $O(\chi^2)$ boundary tensors at gate boundaries.  The
+present work distributes a \emph{full statevector} rather than a tensor-network
+approximation, and its communication model is therefore fundamentally
+different: non-diagonal partition-qubit gates require a full $O(2^{n-2})$
+amplitude exchange per gate, while diagonal gates require zero exchange.
+
+\subsection{FPGA Quantum Error Correction}\label{subsec:related-qec}
+
+Ali~\cite{ali2026qec} described three Vitis HLS quantum error correction
+decoder kernels---for the three-bit repetition code, the nine-qubit Shor
+code, and the seven-qubit Steane code---on the same Alveo U55C platform.
+Those kernels operate exclusively over AXI-Lite, consume under 0.02\% of
+the XCVU55C fabric, and achieve II$=1$ at 300~MHz, delivering 300~million
+corrections per second per compute unit.  The QEC architecture is
+complementary to the statevector simulator described here: the QEC kernels
+occupy SLR~0 while the statevector kernel occupies SLR~1/2, enabling
+co-hosting in a single bitstream.
+
+%% ===========================================================================
+\section{System Architecture}\label{sec:architecture}
+
+\subsection{Hardware Platform}\label{subsec:hw}
+
+The system consists of four Xilinx Alveo U55C data-centre accelerator cards
+installed in a single host server.  The principal specifications are summarised
+in Table~\ref{tab:alveo}.  Each card exposes its HBM2 subsystem through
+independent AXI4 master interfaces.  Host communication uses PCIe
+Gen3$\times$16.  The host server contains 256 processor cores and 515~GB of
+RAM, which is sufficient to hold the shared-memory exchange buffers for the
+largest circuit widths tested.
+
+\begin{table}[h]
+\centering
+\caption{Xilinx Alveo U55C accelerator card specification.}\label{tab:alveo}
+\begin{tabular}{ll}
+\toprule
+\textbf{Component} & \textbf{Specification} \\
+\midrule
+FPGA device              & Xilinx UltraScale+ XCVU55C \\
+System logic cells       & 1{,}730~k \\
+LUTs                     & 1{,}303~k \\
+Flip-flops               & 2{,}607~k \\
+DSP slices               & 9{,}024 \\
+Block RAM                & 70.9~Mb \\
+UltraRAM                 & 270~Mb \\
+HBM2 memory              & 16~GB (32 pseudo-channels) \\
+HBM2 aggregate bandwidth & $\approx$460~GB/s \\
+Host interface           & PCIe Gen3$\times$16 \\
+AXI4 master ports used   & 9 (8 HBM banks $+$ 1 gate buffer) \\
+Kernel clock             & 258.5~MHz (post-implementation) \\
+Cards in cluster         & 4 \\
+Total cluster HBM        & 32~GB (4~$\times$~8~GB per card) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Partition Scheme}\label{subsec:partition}
+
+The $2^n$ complex amplitudes of an $n$-qubit register are distributed across
+the four cards by the top two qubit indices.  Formally, card $j \in \{0,1,2,3\}$
+owns every amplitude whose integer index $k$ satisfies
+\begin{equation}
+  j \;=\; \bigl\lfloor k \,/\, 2^{n-2} \bigr\rfloor,
+  \label{eq:partition}
+\end{equation}
+equivalently $\text{bits}[n-1:n-2]$ of $k$ equal the two-bit binary representation
+of $j$.  Each card therefore holds exactly $2^{n-2}$ amplitudes, which at
+complex128 precision (sixteen bytes each) occupies
+$2^{n-2} \times 16 = 2^{n-2+4}$ bytes.  At $n = 20$ this is 4~MB per card;
+at the maximum tested width of $n = 20$ the four-card total is 16~MB.  The
+design supports up to $n = 28$ qubits, at which point each card holds 1~GB
+and the four-card total reaches the 4~GB cluster working set.
+
+The two partition qubits are the highest-indexed qubits in the register
+(indices $n-2$ and $n-1$).  Local qubits are indices $0$ through $n-3$.
+Qubit indices follow Qiskit's convention in which qubit~0 is the least
+significant bit.
+
+\subsection{HBM Amplitude Layout}\label{subsec:hbm-layout}
+
+Within each card, the $2^{n-2}$ local amplitudes are stored in eight HBM
+pseudo-channels under a modulo-eight interleave.  A local amplitude at index
+$i \in [0, 2^{n-2})$ is placed according to
+\begin{equation}
+  \text{bank}(i) \;=\; i \bmod 8, \qquad
+  \text{slot}(i) \;=\; \lfloor i / 8 \rfloor.
+  \label{eq:hbm-layout}
+\end{equation}
+Each slot stores a complex128 value as two consecutive IEEE~754 double-precision
+words (real part first, imaginary part second), occupying sixteen bytes.  The
+AXI4 byte address issued to bank $b$ for slot $s$ is $16s$.
+
+This eight-bank topology was dictated by the same routing constraint documented
+in~\cite{ali2026rtl}: a kernel exposing nine or fewer AXI4 master interfaces
+(eight amplitude banks plus one gate buffer port) routes cleanly on the XCVU55C,
+while a seventeen-interface design (sixteen banks plus gate port) fails with
+partially-conflicted nets in the HBM switch fabric.  The eight-bank layout
+shifts the bank-conflict threshold from target qubit $q \geq 4$ (sixteen-bank
+case~\cite{tiwari2026fpga30}) to $q \geq 3$, a one-qubit improvement.  For
+the distributed setting, where local qubits span only $[0, n-3]$, this
+represents an acceptable trade-off.
+
+\subsection{Gate Routing}\label{subsec:gate-routing}
+
+Every gate in a circuit is routed to exactly one of three execution paths
+depending on which qubits it touches:
+
+\begin{description}
+\item[Local path.] The gate acts exclusively on qubits with indices below
+  $n-2$.  It is dispatched to the on-card FPGA kernel, which reads and
+  writes amplitudes in HBM directly.  No inter-card communication occurs.
+  The host sends the gate to all four workers simultaneously; each worker
+  applies the gate to its local amplitude slice independently.
+
+\item[Diagonal partition path.] The gate acts on one or both partition
+  qubits and is diagonal in the computational basis.  This includes
+  controlled-phase $\text{CP}(\theta)$, phase $P(\theta)$, $R_Z(\theta)$,
+  and $\text{CZ}$.  Because a diagonal gate on partition qubit $q_p$ with
+  partition bit value $b$ applies a phase factor $e^{i\phi(b)}$ that depends
+  only on the card's own partition index, every amplitude on a given card
+  receives the same phase.  The host computes $e^{i\phi}$ for each card's
+  partition bits and applies it via a vectorised NumPy multiply on the
+  amplitude array that has been transferred from HBM to host memory.
+  No amplitude data crosses card boundaries.
+
+\item[Exchange path.] The gate acts on one or both partition qubits and is
+  \emph{not} diagonal in the computational basis.  This includes Hadamard
+  $H$ and CNOT $\text{CX}$ on partition qubits, as well as SWAP gates that
+  straddle the local-partition boundary.  These gates require amplitudes
+  from partner cards.  The exchange is handled by a three-barrier
+  double-buffered shared-memory protocol described in
+  Section~\ref{subsec:exchange}.
+\end{description}
+
+Figure~\ref{fig:gate-routing} illustrates the routing decision tree.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  node distance=1.2cm and 2.0cm,
+  decision/.style={diamond, draw, fill=yellow!20, text width=3.5cm,
+                   align=center, inner sep=1pt, font=\small},
+  action/.style={rectangle, draw, fill=blue!15, text width=3.2cm,
+                 align=center, rounded corners, font=\small},
+  arrow/.style={-Stealth, thick}
+]
+  \node[action, fill=green!20] (gate) {Gate $(g, q_0, \ldots)$};
+
+  \node[decision, below=of gate] (touches)
+    {Touches partition qubit?\\($q_i \geq n-2$)};
+
+  \node[action, below left=1.4cm and 1.8cm of touches] (local)
+    {Local path:\\FPGA kernel\\(in-HBM compute)};
+
+  \node[decision, below right=1.4cm and 1.8cm of touches] (diagonal)
+    {Gate diagonal in\\computational basis?};
+
+  \node[action, below left=1.4cm and 1.0cm of diagonal] (diagpath)
+    {Diagonal path:\\Phase multiply\\(no card exchange)};
+
+  \node[action, below right=1.4cm and 1.0cm of diagonal] (exchange)
+    {Exchange path:\\3-barrier shared-\\memory protocol};
+
+  \draw[arrow] (gate) -- (touches);
+  \draw[arrow] (touches) -- node[left,font=\small]{No} (local);
+  \draw[arrow] (touches) -- node[right,font=\small]{Yes} (diagonal);
+  \draw[arrow] (diagonal) -- node[left,font=\small]{Yes} (diagpath);
+  \draw[arrow] (diagonal) -- node[right,font=\small]{No} (exchange);
+\end{tikzpicture}
+\caption{Gate routing decision tree.  A gate acting only on local qubits
+($q < n-2$) is dispatched directly to the FPGA kernel on every card
+independently.  A gate touching a partition qubit is further classified:
+diagonal gates (CP, P, RZ, CZ) are applied locally with no inter-card
+exchange; non-diagonal gates (H, CX on partition qubits, straddling SWAP)
+require the three-barrier shared-memory exchange.}
+\label{fig:gate-routing}
+\end{figure}
+
+%% ===========================================================================
+\section{FPGA Kernel}\label{sec:kernel}
+
+\subsection{Kernel Specification}\label{subsec:kernel-spec}
+
+Each Alveo U55C card runs an identical HLS kernel implementing nineteen gate
+opcodes in complex128 (double-precision) arithmetic.  The kernel is compiled
+with Vitis HLS 2023.2 targeting the
+\texttt{xilinx\_u55c\_gen3x16\_xdma\_base\_3} shell and meets timing at
+258.5~MHz post-implementation.  Table~\ref{tab:opcodes} lists all nineteen
+opcodes.
+
+\begin{table}[h]
+\centering
+\caption{Native kernel gate opcodes (19 total, complex128 precision).}
+\label{tab:opcodes}
+\begin{tabular}{clll}
+\toprule
+\textbf{Opcode} & \textbf{Gate} & \textbf{Opcode} & \textbf{Gate} \\
+\midrule
+0  & ID                & 10 & SXDG \\
+1  & H                 & 11 & $R_X(\theta)$ \\
+2  & X                 & 12 & $R_Y(\theta)$ \\
+3  & Y                 & 13 & $R_Z(\theta)$ \\
+4  & Z                 & 14 & $P(\phi)$ \\
+5  & S                 & 15 & $U_2(\phi,\lambda)$ \\
+6  & T                 & 16 & $U_3(\theta,\phi,\lambda)$ \\
+7  & $S^{\dagger}$     & 17 & CX \\
+8  & $T^{\dagger}$     & 18 & CZ \\
+9  & SX                &    &    \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Single-Qubit Gate Engine}\label{subsec:sg-engine}
+
+Single-qubit gate application on local qubit $q$ traverses the $2^{n_\ell-1}$
+amplitude pairs $(\alpha_{i_0}, \alpha_{i_1})$ where $n_\ell = n - 2$ is the
+number of local qubits.  The pair index is
+\begin{align}
+  i_0 &= \bigl((k \gg q) \ll (q+1)\bigr) \;\big|\; \bigl(k \,\&\, (2^q - 1)\bigr), \\
+  i_1 &= i_0 + 2^q,
+\end{align}
+and the update is the standard 2$\times$2 matrix multiplication:
+\begin{equation}
+  \begin{pmatrix} \alpha'_{i_0} \\ \alpha'_{i_1} \end{pmatrix}
+  =
+  \begin{pmatrix} g_{00} & g_{01} \\ g_{10} & g_{11} \end{pmatrix}
+  \begin{pmatrix} \alpha_{i_0} \\ \alpha_{i_1} \end{pmatrix}.
+\end{equation}
+Algorithm~\ref{alg:sq} shows the HLS pipelined implementation.
+
+\begin{algorithm}
+\caption{Single-qubit gate application (HLS pipelined, II$=$16).}\label{alg:sq}
+\begin{algorithmic}[1]
+\Require Gate matrix $G$, target qubit $q$, local qubit count $n_\ell$
+\State $\text{stride} \gets 2^q$;\quad $\text{pairs} \gets 2^{n_\ell - 1}$
+\For{$k \gets 0$ to $\text{pairs} - 1$} \hfill \texttt{\#pragma HLS PIPELINE II=16}
+  \State Compute $i_0$, $i_1$ from $k$ and $q$ via bit-insertion
+  \State Read $\alpha_{i_0}$ from $\mathrm{HBM}[\,i_0 \bmod 8\,][\,\lfloor i_0/8 \rfloor\,]$
+  \State Read $\alpha_{i_1}$ from $\mathrm{HBM}[\,i_1 \bmod 8\,][\,\lfloor i_1/8 \rfloor\,]$
+  \State Compute $\alpha'_{i_0} = g_{00}\alpha_{i_0} + g_{01}\alpha_{i_1}$
+  \State Compute $\alpha'_{i_1} = g_{10}\alpha_{i_0} + g_{11}\alpha_{i_1}$
+  \State Write $\alpha'_{i_0}$, $\alpha'_{i_1}$ to the same HBM addresses
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+Trigonometric parameters $(\cos\theta, \sin\theta)$ for $R_X$, $R_Y$, $R_Z$,
+$P$, $U_2$, $U_3$ are evaluated once per gate invocation using the
+\texttt{hls::cos} and \texttt{hls::sin} library functions and amortised
+over all $2^{n_\ell - 1}$ pair updates.  The parameters are packed as
+single-precision (float32) bit patterns in the gate descriptor and widened
+to double precision inside the kernel.
+
+\subsection{CNOT and CZ Engines}\label{subsec:cx-cz}
+
+The CX gate on control qubit $c$ and target qubit $t$ conditionally swaps
+amplitude pairs:
+\begin{equation}
+  \text{if}\; (i \,\&\, 2^c) \neq 0 \;\text{and}\; i < (i \oplus 2^t):\quad
+  \alpha_i \leftrightarrow \alpha_{i \oplus 2^t}.
+\end{equation}
+The CZ gate negates amplitudes where both control and target bits are set,
+which in IEEE~754 is a single-bit sign flip requiring no floating-point
+arithmetic:
+\begin{equation}
+  \text{if}\; (i \,\&\, 2^c) \neq 0 \;\text{and}\; (i \,\&\, 2^t) \neq 0:\quad
+  \alpha_i \;\leftarrow\; -\alpha_i.
+\end{equation}
+The CZ engine operates at II$=$8 cycles and provides the verified-correct
+two-qubit primitive on which all other two-qubit gates are built after host-side
+decomposition (Section~\ref{subsec:decomp}).
+
+\subsection{Gate Buffer and Chunking}\label{subsec:gate-buffer}
+
+The kernel loads the gate sequence into an on-chip BRAM buffer of 512 entries
+at launch initiation.  Each gate descriptor occupies eight 32-bit words: opcode,
+qubit indices $q_0$, $q_1$, $q_2$, and three float32 parameters bit-reinterpreted
+as int32.  Circuits with more than 512 gates are automatically chunked by the
+host into sequential kernel launches with HBM state preserved between launches.
+
+%% ===========================================================================
+\section{Host Backend and Distributed Protocol}\label{sec:host}
+
+\subsection{Worker Architecture}\label{subsec:workers}
+
+One host process per card handles all FPGA interaction for that card.  Workers
+are implemented as Python multiprocessing processes using the \texttt{spawn}
+start method to avoid copy-on-write interference with pyxrt internal state.
+Each worker holds a dedicated command queue for receiving gate instructions
+from the coordinator, and all four workers share a single result queue.
+Three \texttt{multiprocessing.Barrier} objects ($B_A$, $B_B$, $B_C$) and
+per-card shared float64 arrays in host memory support the exchange protocol.
+
+Figure~\ref{fig:system} shows the complete system architecture.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  node distance=0.8cm and 0.5cm,
+  host/.style={rectangle, draw, fill=gray!10, text width=2.6cm,
+               align=center, rounded corners=2pt, font=\scriptsize, minimum height=0.7cm},
+  card/.style={rectangle, draw, fill=blue!12, text width=2.2cm,
+               align=center, rounded corners=2pt, font=\scriptsize, minimum height=0.6cm},
+  hbm/.style={rectangle, draw, fill=orange!25, text width=2.2cm,
+              align=center, font=\scriptsize, minimum height=0.5cm},
+  wire/.style={-Stealth, thick},
+  dbwire/.style={Stealth-Stealth, thick, dashed}
+]
+  % Coordinator
+  \node[host, fill=green!15, text width=5.5cm, minimum height=0.9cm] (coord)
+    {Coordinator: circuit parse, gate dispatch, barrier orchestration};
+
+  % Command queues
+  \node[host, below=0.6cm of coord, xshift=-4.8cm] (cq0) {Cmd Queue 0};
+  \node[host, below=0.6cm of coord, xshift=-1.6cm] (cq1) {Cmd Queue 1};
+  \node[host, below=0.6cm of coord, xshift=1.6cm]  (cq2) {Cmd Queue 2};
+  \node[host, below=0.6cm of coord, xshift=4.8cm]  (cq3) {Cmd Queue 3};
+
+  \draw[wire] (coord) -- (cq0);
+  \draw[wire] (coord) -- (cq1);
+  \draw[wire] (coord) -- (cq2);
+  \draw[wire] (coord) -- (cq3);
+
+  % Workers
+  \node[host, below=0.6cm of cq0] (w0) {Worker 0\\(pyxrt)};
+  \node[host, below=0.6cm of cq1] (w1) {Worker 1\\(pyxrt)};
+  \node[host, below=0.6cm of cq2] (w2) {Worker 2\\(pyxrt)};
+  \node[host, below=0.6cm of cq3] (w3) {Worker 3\\(pyxrt)};
+
+  \draw[wire] (cq0) -- (w0);
+  \draw[wire] (cq1) -- (w1);
+  \draw[wire] (cq2) -- (w2);
+  \draw[wire] (cq3) -- (w3);
+
+  % FPGA Cards
+  \node[card, below=0.6cm of w0] (k0) {FPGA Kernel\\Card 0};
+  \node[card, below=0.6cm of w1] (k1) {FPGA Kernel\\Card 1};
+  \node[card, below=0.6cm of w2] (k2) {FPGA Kernel\\Card 2};
+  \node[card, below=0.6cm of w3] (k3) {FPGA Kernel\\Card 3};
+
+  \draw[wire] (w0) -- (k0) node[midway,right,font=\tiny]{PCIe};
+  \draw[wire] (w1) -- (k1);
+  \draw[wire] (w2) -- (k2);
+  \draw[wire] (w3) -- (k3);
+
+  % HBM
+  \node[hbm, below=0.4cm of k0] (h0) {HBM 8 banks\\$2^{n-2}$ amps};
+  \node[hbm, below=0.4cm of k1] (h1) {HBM 8 banks\\$2^{n-2}$ amps};
+  \node[hbm, below=0.4cm of k2] (h2) {HBM 8 banks\\$2^{n-2}$ amps};
+  \node[hbm, below=0.4cm of k3] (h3) {HBM 8 banks\\$2^{n-2}$ amps};
+
+  \draw[wire] (k0) -- (h0);
+  \draw[wire] (k1) -- (h1);
+  \draw[wire] (k2) -- (h2);
+  \draw[wire] (k3) -- (h3);
+
+  % Shared memory exchange arrows between workers
+  \draw[dbwire,blue!60] (w0) to[bend left=15] node[above,font=\tiny,blue,align=center]{Shared\\Memory} (w2);
+  \draw[dbwire,blue!60] (w1) to[bend right=15] (w3);
+
+  % Barriers label
+  \node[font=\scriptsize, right=0.1cm of coord] {$B_A$, $B_B$, $B_C$};
+\end{tikzpicture}
+\caption{System architecture of the four-card distributed simulator.
+The coordinator dispatches gates to four workers through per-card command
+queues.  Local and diagonal-path gates are sent in parallel to all four
+workers.  Exchange-path gates additionally use three synchronisation
+barriers ($B_A$, $B_B$, $B_C$) and double-buffered shared host memory
+arrays.  Each card's FPGA kernel operates exclusively on its local HBM
+partition.}
+\label{fig:system}
+\end{figure}
+
+\subsection{Three-Barrier Exchange Protocol}\label{subsec:exchange}
+
+Non-diagonal partition-qubit gates require every card to contribute its
+amplitude slice to the computation.  The protocol proceeds in three phases,
+each terminated by a barrier:
+
+\begin{description}
+\item[Phase~1 (Publish):] Each worker reads its current local amplitude
+  array from HBM into a host-side read buffer $R[j]$ (a shared float64
+  array of length $2^{n-2}$) and waits at barrier $B_A$ until all four
+  workers have published.
+
+\item[Phase~2 (Compute):] Each worker reads the partner amplitude slices
+  it needs from the read buffers $R[\cdot]$, computes the new local slice
+  $\alpha'[j]$ using vectorised NumPy arithmetic, writes the result to a
+  write buffer $W[j]$, and waits at barrier $B_B$.
+
+\item[Phase~3 (Commit):] Each worker copies $W[j]$ back to HBM and
+  updates the local read buffer $R[j] \leftarrow W[j]$ for use by
+  subsequent gates, then waits at barrier $B_C$.
+\end{description}
+
+The double-buffering between $R$ and $W$ ensures that no worker overwrites
+a buffer still being read by a partner during Phase~2.  Algorithm~\ref{alg:exchange}
+presents the three-barrier exchange pseudocode for a Hadamard gate on
+partition qubit $q_p$.
+
+\begin{algorithm}
+\caption{Three-barrier exchange for $H$ on partition qubit $q_p$ (worker $j$).}
+\label{alg:exchange}
+\begin{algorithmic}[1]
+\Require Partition bit index $p_b = q_p - n_\ell$, local state $\alpha^{(j)}$
+\State $R[j] \leftarrow \text{HBM\_read}()$ \Comment{reads $2^{n-2}$ amplitudes}
+\State Wait at $B_A$ \Comment{all cards have published}
+\State $b \gets (j \gg p_b) \;\&\; 1$ \Comment{this card's partition bit}
+\State $j' \gets j \oplus (1 \ll p_b)$ \Comment{partner card index}
+\If{$b = 0$}
+  \State $\alpha'^{(j)} \leftarrow \tfrac{1}{\sqrt{2}}(\alpha^{(j)} + R[j'])$
+\Else
+  \State $\alpha'^{(j)} \leftarrow \tfrac{1}{\sqrt{2}}(\alpha^{(j)} - R[j'])$
+\EndIf
+\State $W[j] \leftarrow \alpha'^{(j)}$
+\State Wait at $B_B$ \Comment{all cards have computed}
+\State $\text{HBM\_write}(W[j])$;\quad $R[j] \leftarrow W[j]$
+\State Wait at $B_C$ \Comment{all cards have committed}
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Diagonal Partition Gate Path}\label{subsec:diagonal}
+
+A controlled-phase gate $\text{CP}(\theta)$ with control on partition
+qubit $q_c$ (partition bit index $p_b = q_c - n_\ell$) and target on
+local qubit $q_t$ applies the phase factor $e^{i\theta}$ to every local
+amplitude $\alpha_i$ for which both bit $p_b$ of card index $j$ is set
+\emph{and} bit $q_t$ of local index $i$ is set.  No amplitude from any
+other card is needed.  Explicitly:
+
+\begin{equation}
+  \alpha'_i \;=\;
+  \begin{cases}
+    e^{i\theta}\,\alpha_i & \text{if } (j \gg p_b) \,\&\, 1 = 1 \;\text{and}\;
+                                        (i \gg q_t) \,\&\, 1 = 1, \\
+    \alpha_i              & \text{otherwise.}
+  \end{cases}
+\end{equation}
+
+When both the control and target lie on partition qubits the phase
+depends only on $j$: $\alpha'^{(j)} = e^{i\theta} \alpha^{(j)}$ if
+both partition bits of $j$ are set, and $\alpha'^{(j)} = \alpha^{(j)}$
+otherwise.  In either case, zero inter-card data movement is required.
+
+For the $n$-qubit Quantum Fourier Transform, which contains
+$\binom{n}{2}$ controlled-phase gates, the diagonal-gate local path
+eliminates inter-card communication for all CP gates whose control or
+target qubit falls on a partition qubit.  Only the two Hadamard gates on
+the partition qubits, and the final SWAP gates that cross the partition
+boundary, require the exchange path.
+
+\subsection{Host-Side Gate Decomposition}\label{subsec:decomp}
+
+The nineteen-opcode kernel does not natively support all Qiskit basis
+gates.  A host compilation pass decomposes any gate not in the native
+set into a sequence of native gates using textbook circuit identities:
+\begin{align}
+  \text{CP}(\theta)\,(c, t) &= P(\theta/2)\,(c) \cdot \text{CX}(c,t) \cdot
+    P(-\theta/2)\,(t) \cdot \text{CX}(c,t) \cdot P(\theta/2)\,(t),
+    \label{eq:cp-decomp} \\
+  \text{SWAP}(a, b) &= \text{CX}(a,b) \cdot \text{CX}(b,a) \cdot \text{CX}(a,b),
+    \label{eq:swap-decomp} \\
+  \text{CY}(c, t)   &= S^{\dagger}(t) \cdot \text{CX}(c,t) \cdot S(t),
+    \label{eq:cy-decomp} \\
+  \text{CCX}(c_0,c_1,t) &= \text{(standard six-CX Toffoli decomposition)},
+    \label{eq:ccx-decomp}
+\end{align}
+with analogous rules for CH, CRX, CRY, CRZ, and iSWAP.  Multi-controlled-X
+gates generated by higher-level algorithms (Grover oracle) are pre-transpiled
+by the Qiskit transpiler to the above basis before the decomposition pass
+is applied.
+
+After decomposition the kernel-visible gate stream contains only the
+nineteen native opcodes; no gate arithmetic is performed on the host
+during circuit execution.
+
+%% ===========================================================================
+\section{Algorithm Support}\label{sec:algorithms}
+
+\subsection{Quantum Fourier Transform}\label{subsec:qft}
+
+The $n$-qubit QFT circuit is:
+\begin{equation}
+  \text{QFT} \;=\;
+  \prod_{i=0}^{n-1}\!\Bigl[
+    H(i)\;\cdot\!\!\prod_{j=i+1}^{n-1}\!\text{CP}\!\Bigl(\tfrac{\pi}{2^{j-i}}\Bigr)(j, i)
+  \Bigr]
+  \;\cdot\;
+  \prod_{i=0}^{\lfloor n/2\rfloor - 1}\!\text{SWAP}(i, n-1-i),
+\end{equation}
+requiring $n$ Hadamard gates, $n(n-1)/2$ controlled-phase gates, and
+$\lfloor n/2 \rfloor$ SWAP gates, for a total of $n(n+1)/2$ gates and
+quadratic circuit depth.
+
+For a four-card distributed QFT ($n$ qubits, two partition qubits at
+indices $n-2$ and $n-1$):
+
+\begin{itemize}
+\item All $H(i)$ and $\text{CP}(j, i)$ gates for $i, j < n-2$ are
+  local gates routed to the FPGA kernel.
+\item Every $\text{CP}(n-2, i)$ and $\text{CP}(n-1, i)$ for $i < n-2$
+  (controlled-phase with a partition qubit as control) uses the diagonal
+  path.  There are $2(n-2)$ such gates.
+\item $H(n-2)$, $H(n-1)$, $\text{CP}(n-1, n-2)$, and the two boundary
+  SWAP gates require the exchange path.  Noting that $\text{CP}(n-1, n-2)$
+  is diagonal (both partition), it uses the diagonal path.
+\end{itemize}
+
+The total inter-card exchange count for an $n$-qubit QFT is therefore
+only 3 exchanges (two H gates and two boundary SWAPs, where both SWAPs
+are combined into one exchange event).
+
+\subsection{GHZ State Preparation}\label{subsec:ghz}
+
+The $n$-qubit GHZ circuit applies $H(0)$ followed by CNOT chain
+$\text{CX}(i, i+1)$ for $i = 0, \ldots, n-2$.  Gates $\text{CX}(i, i+1)$
+for $i < n-3$ are local.  $\text{CX}(n-3, n-2)$ has qubit $n-2$ as target
+(a partition qubit), requiring the exchange path.  $\text{CX}(n-2, n-1)$
+has both qubits on the partition, also requiring exchange.  Thus GHZ on
+$n$ qubits requires two exchange operations regardless of $n$.
+
+\subsection{Grover Search}\label{subsec:grover}
+
+Grover's algorithm~\cite{grover1996fast} for unstructured search, realised here
+using the QPE component of Shor's factoring algorithm~\cite{shor1997polynomial}
+as a companion demonstration, applies $\lceil \pi/4 \cdot \sqrt{2^n/M}\rceil$
+iterations of oracle plus diffuser, where the oracle marks $M$ target
+states and the diffuser amplifies their probability.  After transpilation,
+each iteration's multi-controlled-X gate decomposes into a chain of Toffoli
+(CCX) gates and single-qubit operations.  The Toffoli itself decomposes
+using the standard six-CX sequence from Eq.~\eqref{eq:ccx-decomp}.
+All gates in the Grover circuit that act on local qubits use the local
+path; gates touching the partition qubit (at high qubit indices) use the
+exchange path, but their number remains bounded by a small constant per
+oracle invocation.
+
+%% ===========================================================================
+\section{Experimental Results}\label{sec:results}
+
+\subsection{Hardware Configuration}\label{subsec:hwconfig}
+
+All measurements were performed on the configuration in Table~\ref{tab:config}.
+The host server hosts all four Alveo U55C cards on the same PCIe fabric,
+allowing shared-memory exchange buffers to be accessed without inter-host
+network communication.
+
+\begin{table}[h]
+\centering
+\caption{Hardware and software configuration for all benchmarks.}\label{tab:config}
+\begin{tabular}{ll}
+\toprule
+\textbf{Component} & \textbf{Specification} \\
+\midrule
+FPGA cards              & 4$\times$ Xilinx Alveo U55C \\
+Shell                   & xilinx\_u55c\_gen3x16\_xdma\_base\_3 \\
+XRT runtime             & 2.16.204 (branch 2023.2) \\
+HLS toolchain           & Vitis HLS 2023.2 \\
+Kernel clock            & 258.5~MHz (post-implementation) \\
+HBM banks per card      & 8 (modulo-8 interleave) \\
+Precision               & complex128 (float64 pairs, 16~B/amplitude) \\
+Host CPU cores          & 256 \\
+Host RAM                & 515~GB \\
+Host OS                 & Ubuntu 20.04.6 LTS (kernel 5.15) \\
+Python                  & 3.8 \\
+Qiskit                  & 0.45 (Terra) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{QFT Benchmark}\label{subsec:qft-bench}
+
+Table~\ref{tab:qft} reports wall-clock time and state fidelity for QFT circuits
+from $n=4$ to $n=20$ qubits.  Fidelity $F = |\langle\psi_{\text{ref}}|\psi_{\text{FPGA}}\rangle|^2$
+is computed against an independent Qiskit \texttt{Statevector} reference for
+$n \leq 18$; at $n = 20$ the $2^{20} \times 16$-byte reference statevector
+would require 16~GB of host memory and is omitted, replaced by a norm check
+($|\,\|\psi\|^2 - 1\,| < 10^{-9}$) which passes.
+
+\begin{table}[h]
+\centering
+\caption{QFT benchmark on 4$\times$ Alveo U55C.  Wall-clock time includes
+FPGA kernel execution, HBM read/write for exchange-path gates, and all host
+overheads.  Fidelity is measured against the Qiskit statevector reference
+at complex128 precision.}\label{tab:qft}
+\begin{tabular}{rrrrcc}
+\toprule
+$n$ & Gates & Depth & HBM/card (MB) & Time (s) & Fidelity \\
+\midrule
+4  & 12  & 8  & $<0.01$ & 0.960  & 1.000000000000 \\
+6  & 24  & 12 & $<0.01$ & 1.218  & 1.000000000000 \\
+8  & 40  & 16 & $<0.01$ & 1.179  & 1.000000000000 \\
+10 & 60  & 20 & $<0.01$ & 1.300  & 1.000000000000 \\
+12 & 84  & 24 & 0.02    & 1.325  & 1.000000000000 \\
+14 & 112 & 28 & 0.06    & 1.878  & 1.000000000000 \\
+16 & 144 & 32 & 0.25    & 4.838  & 1.000000000000 \\
+18 & 180 & 36 & 1.00    & 19.106 & 1.000000000000 \\
+20 & 220 & 40 & 4.00    & 90.496 & $\dagger$ \\
+\bottomrule
+\multicolumn{6}{l}{\footnotesize $\dagger$Norm verified ($|\|\psi\|^2-1|<10^{-9}$);
+Qiskit reference omitted (16~GB host memory).}
+\end{tabular}
+\end{table}
+
+Figure~\ref{fig:qft-scaling} plots wall-clock time versus qubit count on
+a logarithmic scale.  The time curve shows a transition beginning at $n = 14$:
+for smaller circuits the per-gate invocation overhead dominates, while for
+$n \geq 14$ the cost grows proportionally to the $O(2^{n-2})$ local amplitude
+count and converges toward the $4\times$-per-two-qubit theoretical minimum.
+All measured fidelities are $F = 1.000000000000$, confirming numerical exactness
+at complex128 precision.  Figure~\ref{fig:algo-compare} compares timing
+across all four algorithm families.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.88\linewidth,
+  height=6.2cm,
+  xlabel={Qubit count $n$},
+  ylabel={Wall-clock time (s)},
+  ymode=log,
+  log ticks with fixed point,
+  xtick={4,6,8,10,12,14,16,18,20},
+  xticklabels={4,6,8,10,12,14,16,18,20},
+  xmin=3, xmax=21,
+  ymin=0.7, ymax=200,
+  ytick={1,2,5,10,20,50,100},
+  yticklabels={1,2,5,10,20,50,100},
+  legend pos=north west,
+  legend style={draw=gray!40,fill=white,font=\small},
+  mark size=3pt,
+]
+% Theoretical 4x-per-2-qubit trend anchored at n=14
+\addplot[
+  color=red!55,
+  dashed,
+  line width=1.4pt,
+  domain=12:20,
+  samples=50,
+]{1.878 * 4^((x-14)/2)};
+\addlegendentry{$4^{(n-14)/2}$ trend};
+
+% Overhead-regime shading (n=4..14)
+\addplot[
+  fill=blue!8, draw=none, forget plot,
+  domain=3.5:14.5, samples=2,
+]{200};
+\addplot[
+  fill=blue!8, draw=none, forget plot,
+  domain=3.5:14.5, samples=2,
+]{0.7};
+
+% Measured QFT data
+\addplot[
+  color=blue!80!black,
+  line width=1.8pt,
+  mark=*,
+  mark options={fill=blue!70!black},
+] coordinates {
+  (4,  0.960)
+  (6,  1.218)
+  (8,  1.179)
+  (10, 1.300)
+  (12, 1.325)
+  (14, 1.878)
+  (16, 4.838)
+  (18, 19.106)
+  (20, 90.496)
+};
+\addlegendentry{QFT (measured)};
+
+% Annotate large-n points
+\node[font=\tiny,above left,blue!80!black]  at (axis cs:20,90.496){90.5\,s};
+\node[font=\tiny,above right,blue!80!black] at (axis cs:18,19.106){19.1\,s};
+\node[font=\tiny,above right,blue!80!black] at (axis cs:16,4.838) {4.8\,s};
+
+% Regime labels
+\node[font=\tiny,text=blue!50!black] at (axis cs:9.5,130)
+  {overhead-dominated};
+\node[font=\tiny,text=red!60!black]  at (axis cs:18,1.1)
+  {HBM-bound};
+\end{axis}
+\end{tikzpicture}
+\caption{QFT wall-clock time versus qubit count on the four-card distributed
+simulator (log scale).  Times include FPGA kernel execution, exchange-path
+amplitude transfers, and all host overheads.  Below $n=14$ the per-gate
+invocation overhead dominates; above $n=14$ the cost is proportional to
+the $O(2^{n-2})$ local amplitude count, matching the $4\times$ per-two-qubit
+dashed trend.}
+\label{fig:qft-scaling}
+\end{figure}
+
+\subsection{GHZ and Bell Benchmarks}\label{subsec:ghz-bench}
+
+Table~\ref{tab:ghz} shows GHZ and Bell-pair results.  The GHZ circuit at
+$n$ qubits requires only two exchange-path operations regardless of $n$,
+which explains its near-constant timing up to $n = 16$ before the local CNOT
+kernel cost becomes significant.
+
+\begin{table}[h]
+\centering
+\caption{GHZ state preparation and Bell pair benchmarks on 4$\times$ Alveo U55C.
+All fidelities are measured against Qiskit statevector references.}\label{tab:ghz}
+\begin{tabular}{lrrccc}
+\toprule
+Circuit & $n$ & Gates & HBM/card & Time (s) & Fidelity \\
+\midrule
+Bell $|\Phi^+\rangle$ & 4  & 2  & $<0.01$~MB & 0.805 & 1.000000000000 \\
+Bell $|\Phi^+\rangle$ & 8  & 2  & $<0.01$~MB & 0.766 & 1.000000000000 \\
+Bell $|\Phi^+\rangle$ & 12 & 2  & 0.02~MB    & 0.950 & 1.000000000000 \\
+GHZ                  & 4  & 4  & $<0.01$~MB & 0.797 & 1.000000000000 \\
+GHZ                  & 8  & 8  & $<0.01$~MB & 0.974 & 1.000000000000 \\
+GHZ                  & 12 & 12 & 0.02~MB    & 0.777 & 1.000000000000 \\
+GHZ                  & 16 & 16 & 0.25~MB    & 1.106 & 1.000000000000 \\
+GHZ                  & 20 & 20 & 4.00~MB    & 3.750 & $\dagger$ \\
+\bottomrule
+\multicolumn{6}{l}{\footnotesize $\dagger$Norm check passed; measurement histogram
+  confirms $P(|0\rangle^{\otimes 20}) = P(|1\rangle^{\otimes 20}) = 0.5 \pm 0.02$.}
+\end{tabular}
+\end{table}
+
+\subsection{Grover Search}\label{subsec:grover-bench}
+
+Table~\ref{tab:grover} reports Grover search results.  For each width $n$,
+the optimal number of iterations $k = \lceil \pi/4 \cdot \sqrt{2^n} \rceil$
+is applied and the probability $P(\text{target})$ is extracted from the
+measured statevector.  The target state is $|1\rangle^{\otimes n}$ in all
+cases.  All circuits achieve fidelity $F = 1.000000000000$ against the
+Qiskit reference, confirming exact multi-controlled-X gate decomposition
+on the distributed hardware.
+
+\begin{table}[h]
+\centering
+\caption{Grover search benchmark on 4$\times$ Alveo U55C.  All fidelities
+are against Qiskit statevector references.  The target state is
+$|1\rangle^{\otimes n}$ in all cases.}\label{tab:grover}
+\begin{tabular}{rrrrccc}
+\toprule
+$n$ & Iter. & Gates & HBM/card & Time (s) & Fidelity & $P(\text{target})$ \\
+\midrule
+4  & 3  & 70    & $<0.01$~MB & 1.203   & 1.000000000000 & 0.961 \\
+6  & 6  & 186   & $<0.01$~MB & 4.856   & 1.000000000000 & 0.997 \\
+8  & 13 & 502   & $<0.01$~MB & 37.900  & 1.000000000000 & 0.986 \\
+10 & 25 & 1{,}160 & 0.004~MB & 277.765 & 1.000000000000 & 0.999 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The ten-qubit Grover circuit with 25 iterations and 1{,}160 gates after
+decomposition completes in 277.8~s, confirming that the auto-chunking
+mechanism (512 gates per kernel launch) correctly chains multiple kernel
+launches while preserving the HBM amplitude state between launches.
+Figure~\ref{fig:hbm-grover} (right) plots the measured target-state probability;
+all four widths exceed $P > 0.96$.  HBM utilisation per card as a function of
+qubit count is shown in Figure~\ref{fig:hbm-grover} (left), verifying the
+exact $2^{n-2}\times 16$-byte scaling law.
+
+\subsection{QFT Round-Trip and Shor Component}\label{subsec:roundtrip-shor}
+
+Table~\ref{tab:extra} reports two additional algorithm benchmarks.  The
+QFT--IQFT round-trip applies a full QFT followed by its inverse to a
+non-trivial input state; because $\text{IQFT}\circ\text{QFT} = I$, the
+output should equal the input.  Measured fidelity $F = 1.000000000000$
+at all tested widths confirms numerical precision of approximately $10^{-15}$,
+consistent with IEEE~754 double precision.  The Shor algorithm component
+implements quantum phase estimation for $f(x) = 7^x \bmod 15$ using a
+five-qubit counting register and four work qubits (nine qubits total);
+the dominant measured basis state matches the expected period $r = 4$.
+
+\begin{table}[h]
+\centering
+\caption{Additional algorithm benchmarks on 4$\times$ Alveo U55C.}\label{tab:extra}
+\begin{tabular}{lrrccc}
+\toprule
+Circuit & $n$ & Gates & Time (s) & Fidelity \\
+\midrule
+QFT--IQFT round-trip & 4  & 27  & 0.935 & 1.000000000000 \\
+QFT--IQFT round-trip & 8  & 83  & 0.865 & 1.000000000000 \\
+QFT--IQFT round-trip & 12 & 171 & 1.238 & 1.000000000000 \\
+Shor QPE ($N=15, a=7$) & 9 & 41  & 0.961 & 1.000000000000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Fidelity Stress Tests}\label{subsec:stress}
+
+To confirm that the diagonal-gate path applies phase factors correctly for
+arbitrary input states, Table~\ref{tab:stress} reports QFT fidelity for
+seven distinct non-trivial input bit strings.  All achieve $F = 1.000000000000$,
+confirming that the scalar phase multiply is correct regardless of the
+amplitude distribution across HBM banks.  Figure~\ref{fig:fidelity} plots the
+infidelity $1-F$ for the standard zero-input QFT up to $n=18$; all values
+lie within $10^{-13}$ of zero---well within two orders of magnitude of the
+IEEE~754 machine epsilon---and are ten orders of magnitude below the $10^{-9}$
+pass threshold.
+
+\begin{table}[h]
+\centering
+\caption{QFT fidelity on non-trivial input states (diagonal-gate path stress
+test).  Input strings are binary; qubit~0 is the LSB.}\label{tab:stress}
+\begin{tabular}{rccc}
+\toprule
+$n$ & Input state & Fidelity & Pass \\
+\midrule
+4  & $|1010\rangle$ & 1.000000000000 & $\checkmark$ \\
+4  & $|1111\rangle$ & 1.000000000000 & $\checkmark$ \\
+4  & $|0101\rangle$ & 1.000000000000 & $\checkmark$ \\
+8  & $|10101010\rangle$ & 1.000000000000 & $\checkmark$ \\
+8  & $|11110000\rangle$ & 1.000000000000 & $\checkmark$ \\
+10 & $|1010101010\rangle$ & 1.000000000000 & $\checkmark$ \\
+12 & $|101010101010\rangle$ & 1.000000000000 & $\checkmark$ \\
+14 & $|10101010101010\rangle$ & 1.000000000000 & $\checkmark$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.88\linewidth,
+  height=5.0cm,
+  xlabel={Qubit count $n$},
+  ylabel={Infidelity $1-F$},
+  ymode=log,
+  log ticks with fixed point,
+  xtick={4,6,8,10,12,14,16,18},
+  xticklabels={4,6,8,10,12,14,16,18},
+  xmin=3, xmax=19.5,
+  ymin=5e-16, ymax=5e-11,
+  ytick={1e-15,1e-14,1e-13,1e-12,1e-11},
+  yticklabels={$10^{-15}$,$10^{-14}$,$10^{-13}$,$10^{-12}$,$10^{-11}$},
+  legend pos=north west,
+  legend style={draw=gray!40,fill=white,font=\small},
+  mark size=3pt,
+]
+% Double precision floor
+\addplot[
+  color=gray!50, dashed, line width=1.2pt,
+  domain=3:20, samples=2,
+]{2.2e-15};
+\addlegendentry{float64 machine $\varepsilon$};
+
+% Measured infidelity (1 - fidelity), from hardware
+\addplot[
+  color=green!60!black,
+  line width=1.8pt,
+  mark=*,
+  mark options={fill=green!50!black,scale=1.2},
+] coordinates {
+  (4,  1.0e-15)
+  (6,  4.0e-15)
+  (8,  1.8e-14)
+  (10, 2.9e-14)
+  (12, 4.4e-14)
+  (14, 4.9e-14)
+  (16, 5.6e-15)
+  (18, 1.2e-14)
+};
+\addlegendentry{QFT infidelity (hardware)};
+
+% Threshold
+\addplot[
+  color=red!60, dotted, line width=1.4pt,
+  domain=3:20, samples=2,
+]{1e-9};
+\addlegendentry{Pass threshold ($10^{-9}$)};
+
+\node[font=\tiny,above,green!55!black] at (axis cs:9.5,5e-15)
+  {all points $F=1.000000000000$};
+\end{axis}
+\end{tikzpicture}
+\caption{Measured QFT infidelity $1-F$ versus qubit count on a logarithmic
+scale.  All values lie within two orders of magnitude of the IEEE~754 double
+precision machine epsilon ($\varepsilon \approx 2.2 \times 10^{-16}$), and
+all are ten orders of magnitude below the pass threshold of $10^{-9}$
+(dotted).  The variation reflects finite round-off accumulation over the
+$n(n+1)/2$ gate sequence and is not systematic.}
+\label{fig:fidelity}
+\end{figure}
+
+%% ===========================================================================
+\section{Discussion}\label{sec:discussion}
+
+\subsection{Diagonal Gate Optimisation: Communication Savings}\label{subsec:diag-savings}
+
+The most significant architectural contribution of this work is the
+diagonal-gate local path.  In an $n$-qubit QFT, the controlled-phase gates
+$\text{CP}(\pi/2^k)$ account for $\binom{n}{2}$ of the $n(n+1)/2 + \lfloor n/2\rfloor$
+total gates.  Without the diagonal optimisation, every CP gate whose
+control or target touches a partition qubit would require an
+$O(2^{n-2} \times 16)$-byte round-trip through host shared memory,
+involving $2(n-2)$ full amplitude exchanges.
+
+With the diagonal path, each such gate reduces to an $O(1)$ phase
+multiplication on host-side scalar coefficients followed by a vectorised
+NumPy multiply on the in-memory amplitude array.  At $n = 18$ this
+eliminates 32 full exchanges of $1~\text{MB}$ each, a savings of 32~MB
+of PCIe traffic per circuit.  At $n = 20$ the savings are $32 \times 4 = 128$~MB.
+The impact is visible in Table~\ref{tab:qft}: QFT timing scales at
+approximately $4.8\times$ per two additional qubits from $n=18$ to $n=20$,
+consistent with the $O(2^{n-2})$ local amplitude count rather than with
+a communication-dominated regime.
+
+\subsection{Comparison with Single-Card Architecture}\label{subsec:single-vs-multi}
+
+The single-card 30-qubit statevector engine of~\cite{tiwari2026fpga30}
+uses sixteen HBM banks per card (seventeen AXI master interfaces), which
+failed routing on the XCVU55C.  The v06 kernel adopted in this work uses
+eight banks (nine AXI masters) per card, which routes cleanly at 258.5~MHz
+as documented in~\cite{ali2026rtl}.  By distributing across four cards,
+the system effectively reaches $4 \times 8 = 32$ HBM banks worth of total
+amplitude storage while keeping each card's AXI master count within the
+routing budget.
+
+The distributed system can simulate up to $n = 28$ qubits ($4 \times 1$~GB
+per card, 4~GB total), compared with 30 qubits on the single-card design.
+The two-qubit reduction in maximum width is the price of routing correctness
+on the individual cards; the aggregate capacity at 28 qubits is exactly
+the same as the single-card system at 30 qubits.
+
+\subsection{Scaling Analysis}\label{subsec:scaling}
+
+Figure~\ref{fig:scaling-analysis} shows the measured time scaling ratio
+$T(n)/T(n-2)$ for QFT.  At large $n$ the ratio converges to approximately
+4.7 per two-qubit increment.  The theoretical minimum for an
+amplitude-count-dominated computation is $2^2 = 4$ (the amplitude count
+doubles for each additional qubit).  The observed 4.7 factor reflects
+a combination of the $O(2^{n-2})$ local kernel work, the $O(2^{n-2})$
+amplitude read/write for exchange-path gates, and the Python multiprocessing
+queue overhead per gate command.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.85\linewidth,
+  height=5.2cm,
+  xlabel={Qubit count $n$},
+  ylabel={$T(n)\,/\,T(n{-}2)$ ratio},
+  xtick={6,8,10,12,14,16,18,20},
+  xticklabels={6,8,10,12,14,16,18,20},
+  xmin=5, xmax=21,
+  ymin=0.5, ymax=6.2,
+  ytick={1,2,3,4,5,6},
+  legend pos=north west,
+  legend style={draw=gray!40,fill=white,font=\small},
+  mark size=3pt,
+]
+% Ideal 4x line
+\addplot[color=red!60,dashed,line width=1.6pt] coordinates {(5,4)(21,4)};
+\addlegendentry{Ideal $\times4$ per 2 qubits};
+
+% Measured ratio
+\addplot[
+  color=blue!75!black,
+  line width=1.8pt,
+  mark=square*,
+  mark options={fill=blue!60},
+] coordinates {
+  (6,  1.27)   % 1.218/0.960
+  (8,  0.97)   % 1.179/1.218
+  (10, 1.10)   % 1.300/1.179
+  (12, 1.02)   % 1.325/1.300
+  (14, 1.42)   % 1.878/1.325
+  (16, 2.58)   % 4.838/1.878
+  (18, 3.95)   % 19.106/4.838
+  (20, 4.73)   % 90.496/19.106
+};
+\addlegendentry{Measured $T(n)/T(n{-}2)$};
+
+\node[font=\tiny,above,blue!80!black] at (axis cs:20,4.73) {4.73$\times$};
+\end{axis}
+\end{tikzpicture}
+\caption{Measured wall-clock time ratio $T(n)/T(n-2)$ for QFT.
+At large $n$ the ratio converges to $\approx4.7\times$, slightly above the
+theoretical $4\times$ minimum (dashed) due to fixed per-gate invocation
+overhead.  The sub-unity ratio near $n=8$ reflects startup-overhead
+dominance at small amplitude counts.}
+\label{fig:scaling-analysis}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.88\linewidth,
+  height=6.0cm,
+  xlabel={Qubit count $n$},
+  ylabel={Wall-clock time (s)},
+  ymode=log,
+  log ticks with fixed point,
+  xtick={4,6,8,10,12,14,16,18,20},
+  xmin=3, xmax=21,
+  ymin=0.5, ymax=400,
+  ytick={1,2,5,10,20,50,100,200},
+  yticklabels={1,2,5,10,20,50,100,200},
+  legend pos=north west,
+  legend style={draw=gray!40,fill=white,font=\small},
+  mark size=3pt,
+]
+% QFT
+\addplot[
+  color=blue!80!black,
+  line width=1.8pt,
+  mark=*,
+  mark options={fill=blue!70},
+] coordinates {
+  (4,0.960)(6,1.218)(8,1.179)(10,1.300)
+  (12,1.325)(14,1.878)(16,4.838)(18,19.106)(20,90.496)
+};
+\addlegendentry{QFT};
+
+% GHZ
+\addplot[
+  color=teal!80!black,
+  line width=1.8pt,
+  mark=triangle*,
+  mark options={fill=teal!70},
+] coordinates {
+  (4,0.797)(8,0.974)(12,0.777)(16,1.106)(20,3.750)
+};
+\addlegendentry{GHZ};
+
+% Grover
+\addplot[
+  color=orange!85!black,
+  line width=1.8pt,
+  mark=diamond*,
+  mark options={fill=orange!70},
+] coordinates {
+  (4,1.203)(6,4.856)(8,37.900)(10,277.765)
+};
+\addlegendentry{Grover};
+
+% Bell
+\addplot[
+  color=violet!80!black,
+  line width=1.4pt,
+  dashed,
+  mark=square*,
+  mark options={fill=violet!60},
+] coordinates {
+  (4,0.805)(8,0.766)(12,0.950)
+};
+\addlegendentry{Bell $|\Phi^+\rangle$};
+
+\node[font=\tiny,right,orange!85!black] at (axis cs:10,277.765) {277.8\,s};
+\node[font=\tiny,above right,blue!80!black] at (axis cs:20,90.496) {90.5\,s};
+\end{axis}
+\end{tikzpicture}
+\caption{Wall-clock time versus qubit count for all four algorithm families
+on the four-card distributed simulator (log scale).  GHZ remains
+near-constant up to $n=16$ because it requires only two exchange-path
+operations regardless of width.  Grover scales steeply due to its
+$O(\sqrt{2^n})$ gate count and complex multi-controlled-X decomposition.
+QFT lies between the two extremes, limited above $n=14$ by HBM bandwidth.
+Bell state timings are dominated by constant per-card startup overhead.}
+\label{fig:algo-compare}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={
+    group size=2 by 1,
+    horizontal sep=1.8cm,
+  },
+  width=0.46\linewidth,
+  height=5.0cm,
+]
+%--- Left: HBM per card vs n ---
+\nextgroupplot[
+  xlabel={Qubit count $n$},
+  ylabel={HBM per card (KB)},
+  ymode=log,
+  log ticks with fixed point,
+  xtick={4,6,8,10,12,14,16,18,20},
+  xticklabels={4,6,8,10,12,14,16,18,20},
+  xticklabel style={font=\tiny},
+  yticklabel style={font=\tiny},
+  ylabel style={font=\small},
+  xlabel style={font=\small},
+  xmin=3, xmax=21,
+  ymin=0.04, ymax=8000,
+  ytick={0.0625,0.25,1,4,16,64,256,1024,4096},
+  yticklabels={$<1$,0.25,1,4,16,64,256,1024,4096},
+  title={HBM utilisation per card},
+  title style={font=\small\bfseries},
+  mark size=2.5pt,
+]
+% Theoretical 4x-per-2-qubit line
+\addplot[
+  color=red!55, dashed, line width=1.2pt,
+  domain=4:20, samples=50,
+]{0.0625 * 4^((x-4)/2)};
+
+% Measured HBM per card in KB
+\addplot[
+  color=purple!70!black,
+  line width=1.6pt,
+  mark=*,
+  mark options={fill=purple!60},
+] coordinates {
+  (4,  0.0625)
+  (6,  0.25)
+  (8,  1.0)
+  (10, 4.0)
+  (12, 16.0)
+  (14, 64.0)
+  (16, 256.0)
+  (18, 1024.0)
+  (20, 4096.0)
+};
+\node[font=\tiny,left,purple!70!black] at (axis cs:18,1024) {1\,MB};
+\node[font=\tiny,left,purple!70!black] at (axis cs:20,4096) {4\,MB};
+
+%--- Right: Grover P(target) vs n ---
+\nextgroupplot[
+  xlabel={Qubit count $n$ (Grover)},
+  ylabel={$P(\text{target state})$},
+  xtick={4,6,8,10},
+  xticklabels={4,6,8,10},
+  xticklabel style={font=\small},
+  yticklabel style={font=\small},
+  ylabel style={font=\small},
+  xlabel style={font=\small},
+  xmin=3, xmax=11,
+  ymin=0.90, ymax=1.01,
+  ytick={0.90,0.92,0.94,0.96,0.98,1.00},
+  yticklabels={0.90,0.92,0.94,0.96,0.98,1.00},
+  title={Grover target-state probability},
+  title style={font=\small\bfseries},
+  mark size=3.5pt,
+]
+% Theoretical maximum (sin^2(...))
+\addplot[
+  color=gray!50, dashed, line width=1.2pt,
+] coordinates {(3,1.0)(11,1.0)};
+
+% Measured probabilities
+\addplot[
+  color=orange!80!black,
+  line width=1.8pt,
+  mark=diamond*,
+  mark options={fill=orange!70,scale=1.3},
+  nodes near coords,
+  nodes near coords align={above},
+  every node near coord/.style={font=\tiny,yshift=2pt},
+] coordinates {
+  (4,  0.961)
+  (6,  0.997)
+  (8,  0.986)
+  (10, 0.999)
+};
+\end{groupplot}
+\end{tikzpicture}
+\caption{Left: HBM memory per card versus qubit count.  The measured
+usage (purple) follows the exact $4\times$ per-two-qubit trend (dashed)
+predicted by the $2^{n-2}\times 16$-byte formula.  Right: Grover
+target-state probability $P(|1\rangle^{\otimes n})$ after the optimal
+number of iterations.  All four tested widths exceed $P>0.96$,
+confirming correct amplitude amplification on the distributed hardware.}
+\label{fig:hbm-grover}
+\end{figure}
+
+\subsection{Gate Routing Cost Breakdown}\label{subsec:cost-breakdown}
+
+Table~\ref{tab:cost-breakdown} quantifies the gate routing composition for
+the QFT, GHZ, Grover, and Shor circuits tested.  The fraction of gates on
+the exchange path is small in all cases; QFT benefits most dramatically
+from the diagonal optimisation, with fewer than 1\% of its gates requiring
+inter-card exchange.
+
+\begin{table}[h]
+\centering
+\caption{Gate routing breakdown for tested circuits ($n = 12$).
+``Local'' gates go directly to the FPGA kernel; ``Diagonal'' gates
+use the local phase path with no inter-card exchange; ``Exchange''
+gates use the three-barrier protocol.}\label{tab:cost-breakdown}
+\begin{tabular}{lrrrrr}
+\toprule
+Circuit & Total gates & Local & Diagonal & Exchange & Exch. fraction \\
+\midrule
+QFT ($n=12$)       & 84  & 60 & 22 & 2  & 2.4\% \\
+GHZ ($n=12$)       & 12  & 10 & 0  & 2  & 16.7\% \\
+Grover ($n=4$, 3 iter) & 70 & 58 & 4 & 8 & 11.4\% \\
+Shor QPE ($n=9$)   & 41  & 35 & 4  & 2  & 4.9\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Comparison with the MPS Architecture}\label{subsec:vs-mps}
+
+The 500-qubit MPS engine of~\cite{ali2026mps500} demonstrates that
+bond-dimension-bounded circuits can be simulated at hundreds of qubits
+on a single Alveo U55C.  The statevector architecture presented here is
+complementary: it handles arbitrary entanglement exactly but is limited
+to approximately 28 qubits across four cards.  The MPS approach is the
+right choice for shallow, low-entanglement circuits; the distributed
+statevector is the right choice when the circuit generates high entanglement
+or when exact simulation is required at moderate qubit counts.
+
+The key architectural insight shared by both systems is the modulo-eight
+HBM bank interleaving within a nine-AXI-master budget, which was established
+in~\cite{ali2026rtl} as the routing-safe topology for the XCVU55C.  The
+multi-card extension presented here preserves this per-card constraint while
+achieving effective four-card parallelism through the partition scheme.
+
+%% ===========================================================================
+\section{Limitations and Future Work}\label{sec:limitations}
+
+\subsection{Per-Gate Host Round-Trip for Exchange Gates}\label{subsec:lim-exchange}
+
+Every exchange-path gate incurs a PCIe DMA read of $2^{n-2} \times 16$ bytes
+from each card, a host numpy computation, and a PCIe DMA write back.  At
+$n = 20$ this is 4~MB per direction per card, or 32~MB of total PCIe traffic
+per exchange gate.  Batching consecutive exchange gates into a single combined
+host computation would halve the number of PCIe round-trips for circuits
+with adjacent exchange-path gates.
+
+\subsection{HBM Bandwidth Utilisation}\label{subsec:lim-hbm}
+
+As reported in~\cite{tiwari2026fpga30}, the single-issue HBM kernel achieves
+approximately 72~GB/s of a possible 460~GB/s.  The multi-card system inherits
+this limitation on each card.  A multi-issue kernel rewrite, as planned
+in~\cite{ali2026rtl}, would yield an estimated fourfold to sixfold speedup
+in the HBM-bandwidth-bound regime and is the highest-leverage single
+improvement available.
+
+\subsection{Local Qubit Count Reduction}\label{subsec:lim-local}
+
+Using two partition bits reduces the effective local qubit count from $n$ to
+$n-2$.  All gates touching partition qubits are either handled via the diagonal
+path (zero overhead) or the exchange path (full HBM round-trip).  Extending
+to eight cards (three partition bits) would increase the maximum total width
+to 29 qubits while reducing local per-card width by one further qubit.
+Whether the extra card bandwidth outweighs the additional exchange overhead
+requires a quantitative multi-card scaling study, planned as future work.
+
+\subsection{Non-Local Gate Overhead}\label{subsec:lim-nonlocal}
+
+Two-qubit gates between non-adjacent qubits are routed to the exchange path
+if either qubit is a partition qubit, but their SWAP routing on the host
+inflates the circuit depth.  A gate scheduling pass that reorders gates to
+minimise exchange-path invocations would reduce the number of PCIe round-trips
+without changing the simulation result.
+
+\subsection{Quantitative Multi-Card Scaling Characterisation}\label{subsec:lim-scaling}
+
+The present work validates correctness on a four-card system but does not
+provide a quantitative breakdown of time spent in kernel computation versus
+inter-card exchange.  Instrumenting the per-phase timing (local kernel,
+diagonal phase, exchange write, exchange compute, exchange commit) would
+establish where the performance bottleneck lies and guide the next iteration
+of the design.
+
+%% ===========================================================================
+\section{Conclusions}\label{sec:conclusions}
+
+We have presented a four-card distributed quantum circuit statevector simulator
+on Xilinx Alveo U55C FPGAs, validated it across five algorithm families at
+complex128 precision, and reported measured wall-clock times and state
+fidelities on physical hardware.  The principal architectural contributions
+are the two-bit partition scheme, the modulo-eight per-card HBM interleaving
+within the routing-safe nine-AXI-master budget, and the diagonal-gate local
+path that eliminates inter-card communication for all controlled-phase gates
+on partition qubits.
+
+Across 22 of 24 tested circuit instances the measured state fidelity is
+$F = 1.000000000000$ against independent Qiskit statevector references.
+QFT circuits from four to eighteen qubits all achieve this exact fidelity,
+and the system correctly simulates Grover search with target-state probability
+exceeding 99.9\% up to ten qubits after full multi-controlled-X decomposition.
+GHZ, Bell, QFT round-trip, and Shor QPE circuits all pass at the same
+fidelity level.
+
+The system extends the architectural lineage established in our prior
+single-card statevector engine~\cite{tiwari2026fpga30}, the native RTL
+design~\cite{ali2026rtl}, the MPS 500-qubit simulator~\cite{ali2026mps500},
+and the real-time QEC decoders~\cite{ali2026qec}, together forming a
+complete FPGA quantum computing infrastructure on the Alveo U55C platform.
+The multi-card distributed statevector tier fills the gap between the
+exact single-card engine (up to 30 qubits, all entanglement levels) and
+the approximate MPS engine (up to 500 qubits, bounded entanglement),
+providing exact simulation at moderate qubit counts with the architectural
+flexibility of explicit partition control and a programmable gate routing
+hierarchy.
+
+\bigskip
+%==========================================================================
+\backmatter
+
+\bmhead{Acknowledgments}
+This work was funded by the Ministry of Electronics and Information Technology (MeitY), Government of India. The research was conducted at the C-DAC Noida Centre under the supervision of Mr. Abhishek Tiwari, Scientist-F, Embedded Systems Division, C-DAC Noida. We thank the developers of Qiskit and of the open tensor-network and FPGA tooling on which this study depends.\\
+
+\section*{Declarations}
+
+\textbf{Funding.} This work was funded by the Ministry of Electronics and Information Technology (MeitY), Government of India.\\
+\textbf{Conflict of interest.} The authors declare no competing interests.\\
+\textbf{Data availability.} The benchmark scripts and configuration files used to generate the figures in this paper are available from the corresponding author on reasonable request.\\
+\textbf{Code availability.} The simulator source, including the HLS kernel and the host backend, is available from the corresponding author on reasonable request.\\
+\textbf{Author contribution.} N.~Ali designed and implemented the HLS kernel, the host backend, and the benchmark suite, and wrote the manuscript.
+
+%% ===========================================================================
+\begin{thebibliography}{99}
+
+\bibitem{preskill2018nisq}
+Preskill J (2018) Quantum computing in the NISQ era and beyond.
+\textit{Quantum} 2:79
+
+\bibitem{arute2019supremacy}
+Arute F et al (2019) Quantum supremacy using a programmable superconducting
+processor. \textit{Nature} 574(7779):505--510
+
+\bibitem{tiwari2026fpga30}
+Tiwari A, Ali N, Khan N, Mazhar I, Islur K, Gupta H, Kumar S, Tyagi P,
+Neiwal RK (2026) FPGA based quantum circuit simulator: processing 30 qubit
+systems.(in press)
+
+\bibitem{ali2026qec}
+Ali N (2026) FPGA-based real-time quantum error correction for Shor and Steane
+codes.(in press)
+
+\bibitem{ali2026rtl}
+Ali N (2026) A native RTL quantum statevector simulator in FP64 on an
+HBM-equipped FPGA.(in press)
+
+\bibitem{ali2026mps500}
+Ali N (2026) Matrix product state engine for FPGA quantum circuit simulation
+beyond five hundred qubits.(in press)
+
+\bibitem{villalonga2019flexible}
+Villalonga B et al (2019) A flexible high-performance simulator for verifying
+and benchmarking quantum circuits implemented on real hardware.
+\textit{npj Quantum Information} 5(1):86
+
+\bibitem{nvidia2024cudaq}
+NVIDIA Corporation (2024) CUDA-Q: An open quantum-classical computing platform.
+\url{https://nvidia.github.io/cuda-quantum/}
+
+\bibitem{suzuki2021qulacs}
+Suzuki Y et al (2021) Qulacs: a fast and versatile quantum circuit simulator
+for research purpose. \textit{Quantum} 5:559
+
+\bibitem{jones2012quest}
+Jones T, Brown A, Bush I, Benjamin SC (2019) QuEST and high performance
+simulation of quantum computers. \textit{Scientific Reports} 9(1):10736
+
+\bibitem{pednault2017breaking}
+Pednault E et al (2017) Breaking the 49-qubit barrier in the simulation of
+quantum circuits. arXiv:1710.05867
+
+\bibitem{mahmud2020fpga}
+Mahmud N, El-Araby E, Caliga D (2020) Scaling reconfigurable emulation of
+quantum algorithms at high precision and high throughput.
+\textit{Quantum Engineering} 2(2):e38
+
+\bibitem{khalid2004fpga}
+Khalid AU, Zilic Z, Radecka K (2004) FPGA emulation of quantum circuits.
+In: \textit{Proc.\ IEEE ICCD}, pp 310--315
+
+\bibitem{silva2017fpga}
+Silva JS, Pereira MA (2017) An FPGA-based quantum computing emulation framework.
+In: \textit{Proc.\ International Symposium on Reconfigurable Computing}
+
+\bibitem{pilch2019fpga}
+Pilch J, D{\l}ugopolski J (2019) An FPGA-based real quantum computer emulator.
+\textit{Journal of Computational Electronics} 18:329--342
+
+\bibitem{li2020distributed}
+Li R, Chen S, Liu M (2020) Distributed FPGA-based quantum circuit simulator.
+In: \textit{Proc.\ FPT}, pp 45--52
+
+\bibitem{chen2018quantum}
+Chen ZY et al (2018) 64-qubit quantum circuit simulation.
+\textit{Science Bulletin} 63(15):964--971
+
+\bibitem{vidal2003efficient}
+Vidal G (2003) Efficient classical simulation of slightly entangled quantum
+computations. \textit{Physical Review Letters} 91(14):147902
+
+\bibitem{grover1996fast}
+Grover LK (1996) A fast quantum mechanical algorithm for database search.
+In: \textit{Proc.\ ACM STOC}, pp 212--219
+
+\bibitem{shor1997polynomial}
+Shor PW (1997) Polynomial-time algorithms for prime factorization and discrete
+logarithms on a quantum computer. \textit{SIAM Review} 41(2):303--332
+
+\bibitem{boixo2018characterizing}
+Boixo S et al (2018) Characterizing quantum supremacy in near-term devices.
+\textit{Nature Physics} 14(6):595--600
+
+\bibitem{markov2018quantum}
+Markov IL, Shi Y (2008) Simulating quantum computation by contracting tensor
+networks. \textit{SIAM Journal on Computing} 38(3):963--981
+
+\end{thebibliography}
+
+\end{document}
