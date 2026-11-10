@@ -1,0 +1,432 @@
+[
+ {
+  "key": "preskill2018nisq",
+  "expect": {
+   "author": "Preskill",
+   "year": 2018,
+   "title": "NISQ era"
+  },
+  "doi": "10.22331/q-2018-08-06-79"
+ },
+ {
+  "key": "arute2019supremacy",
+  "expect": {
+   "author": "Arute",
+   "year": 2019,
+   "title": "Quantum supremacy programmable superconducting"
+  },
+  "doi": "10.1038/s41586-019-1666-5"
+ },
+ {
+  "key": "villalonga2019flexible",
+  "expect": {
+   "author": "Villalonga",
+   "year": 2019,
+   "title": "flexible high-performance simulator"
+  },
+  "doi": "10.1038/s41534-019-0196-1"
+ },
+ {
+  "key": "suzuki2021qulacs",
+  "expect": {
+   "author": "Suzuki",
+   "year": 2021,
+   "title": "Qulacs"
+  },
+  "doi": "10.22331/q-2021-10-06-559"
+ },
+ {
+  "key": "jones2019quest",
+  "expect": {
+   "author": "Jones",
+   "year": 2019,
+   "title": "QuEST"
+  },
+  "doi": "10.1038/s41598-019-47174-9"
+ },
+ {
+  "key": "pednault2017breaking",
+  "expect": {
+   "author": "Pednault",
+   "year": 2017,
+   "title": "Pareto-Efficient Quantum Circuit Simulation Tensor Contraction Deferral"
+  },
+  "arxiv": "1710.05867",
+  "note": "arXiv:1710.05867; v1 (2017) was titled \"Breaking the 49-qubit barrier in the simulation of quantum circuits\"; current title used"
+ },
+ {
+  "key": "mahmud2019scaling",
+  "expect": {
+   "author": "Mahmud",
+   "year": 2019,
+   "title": "reconfigurable emulation"
+  },
+  "doi": "10.1002/que2.19"
+ },
+ {
+  "key": "khalid2004fpga",
+  "expect": {
+   "author": "Khalid",
+   "year": 2004,
+   "title": "FPGA emulation quantum circuits"
+  },
+  "query": "Khalid Zilic Radecka FPGA emulation of quantum circuits ICCD 2004"
+ },
+ {
+  "key": "lee2016fpga",
+  "expect": {
+   "author": "Lee",
+   "year": 2016,
+   "title": "FPGA quantum computing emulation"
+  },
+  "doi": "10.1155/2016/5718124"
+ },
+ {
+  "key": "pilch2019fpga",
+  "expect": {
+   "author": "Pilch",
+   "year": 2019,
+   "title": "FPGA quantum"
+  },
+  "doi": "10.1007/s10825-018-1287-5"
+ },
+ {
+  "key": "chen2018sixtyfour",
+  "expect": {
+   "author": "Chen",
+   "year": 2018,
+   "title": "64-qubit"
+  },
+  "doi": "10.1016/j.scib.2018.06.007"
+ },
+ {
+  "key": "vidal2003efficient",
+  "expect": {
+   "author": "Vidal",
+   "year": 2003,
+   "title": "slightly entangled"
+  },
+  "doi": "10.1103/PhysRevLett.91.147902"
+ },
+ {
+  "key": "grover1996fast",
+  "expect": {
+   "author": "Grover",
+   "year": 1996,
+   "title": "fast quantum mechanical algorithm"
+  },
+  "doi": "10.1145/237814.237866"
+ },
+ {
+  "key": "shor1999polynomial",
+  "expect": {
+   "author": "Shor",
+   "year": 1999,
+   "title": "Polynomial-Time Algorithms Prime Factorization"
+  },
+  "doi": "10.1137/S0036144598347011"
+ },
+ {
+  "key": "shor1997polynomial",
+  "expect": {
+   "author": "Shor",
+   "year": 1997,
+   "title": "Polynomial-Time Algorithms Prime Factorization"
+  },
+  "doi": "10.1137/S0097539795293172"
+ },
+ {
+  "key": "boixo2018characterizing",
+  "expect": {
+   "author": "Boixo",
+   "year": 2018,
+   "title": "Characterizing quantum supremacy"
+  },
+  "doi": "10.1038/s41567-018-0124-x"
+ },
+ {
+  "key": "markov2008simulating",
+  "expect": {
+   "author": "Markov",
+   "year": 2008,
+   "title": "tensor networks"
+  },
+  "doi": "10.1137/050644756"
+ },
+ {
+  "key": "boyer1998tight",
+  "expect": {
+   "author": "Boyer",
+   "year": 1996,
+   "title": "Tight bounds quantum searching"
+  },
+  "arxiv": "quant-ph/9605034"
+ },
+ {
+  "key": "nielsen2010quantum",
+  "expect": {
+   "author": "Nielsen",
+   "year": 2010,
+   "title": "Quantum Computation Quantum Information"
+  },
+  "doi": "10.1017/CBO9780511976667",
+  "override": {
+   "year": 2010,
+   "reason": "10th anniversary edition printed 2010 (Cambridge University Press); Crossref lists the online date 2012"
+  }
+ },
+ {
+  "key": "barenco1995elementary",
+  "expect": {
+   "author": "Barenco",
+   "year": 1995,
+   "title": "Elementary gates"
+  },
+  "doi": "10.1103/PhysRevA.52.3457"
+ },
+ {
+  "key": "javadiabhari2024qiskit",
+  "expect": {
+   "author": "Javadi",
+   "year": 2024,
+   "title": "Quantum computing with Qiskit"
+  },
+  "arxiv": "2405.08810"
+ },
+ {
+  "key": "bayraktar2023cuquantum",
+  "expect": {
+   "author": "Bayraktar",
+   "year": 2023,
+   "title": "cuQuantum"
+  },
+  "query": "cuQuantum SDK high-performance library for accelerating quantum science Bayraktar 2023"
+ },
+ {
+  "key": "smelyanskiy2016qhipster",
+  "expect": {
+   "author": "Smelyanskiy",
+   "year": 2016,
+   "title": "qHiPSTER"
+  },
+  "arxiv": "1601.07195"
+ },
+ {
+  "key": "guerreschi2020intel",
+  "expect": {
+   "author": "Guerreschi",
+   "year": 2020,
+   "title": "Intel Quantum Simulator"
+  },
+  "query": "Intel Quantum Simulator: a cloud-ready high-performance simulator of quantum circuits Guerreschi"
+ },
+ {
+  "key": "haner2017petabyte",
+  "expect": {
+   "author": "H",
+   "year": 2017,
+   "title": "0.5 Petabyte Simulation 45-Qubit"
+  },
+  "doi": "10.1145/3126908.3126947",
+  "note": "cited as the SC '17 proceedings paper (DOI); arXiv 1704.01127 is the preprint"
+ },
+ {
+  "key": "deraedt2019massively",
+  "expect": {
+   "author": "De Raedt",
+   "year": 2019,
+   "title": "eleven years later"
+  },
+  "query": "Massively parallel quantum computer simulator, eleven years later De Raedt Computer Physics Communications"
+ },
+ {
+  "key": "imamura2022mpiqulacs",
+  "expect": {
+   "author": "Imamura",
+   "year": 2022,
+   "title": "mpiQulacs"
+  },
+  "arxiv": "2203.16044"
+ },
+ {
+  "key": "zhang2021hyquas",
+  "expect": {
+   "author": "Zhang",
+   "year": 2021,
+   "title": "HyQuas"
+  },
+  "query": "HyQuas: hybrid partitioner based quantum circuit simulation system on GPU Zhang ICS 2021"
+ },
+ {
+  "key": "podobas2023q2logic",
+  "expect": {
+   "author": "Podobas",
+   "year": 2023,
+   "title": "Q2Logic"
+  },
+  "arxiv": "2303.01606"
+ },
+ {
+  "key": "pcq2024",
+  "expect": {
+   "author": "",
+   "year": 2024,
+   "title": "Parallel Compact Quantum Circuit Simulation"
+  },
+  "query": "PCQ: Parallel Compact Quantum Circuit Simulation FCCM 2024"
+ },
+ {
+  "key": "belfore2024scalable",
+  "expect": {
+   "author": "Belfore",
+   "year": 2024,
+   "title": "scalable FPGA architecture quantum computing simulation"
+  },
+  "arxiv": "2407.06415",
+  "note": "arXiv:2407.06415; the prompt listed it as \"Lee A (2024)\"; first author is Belfore"
+ },
+ {
+  "key": "cruz2019efficient",
+  "expect": {
+   "author": "Cruz",
+   "year": 2019,
+   "title": "GHZ W states"
+  },
+  "query": "Efficient quantum algorithms for GHZ and W states, and implementation on the IBM quantum computer Cruz"
+ },
+ {
+  "key": "moawad2025thesis",
+  "kind": "web",
+  "url": "https://theses.gla.ac.uk/84894/",
+  "note": "PhD thesis, University of Glasgow; check title, year"
+ },
+ {
+  "key": "amd_ds978",
+  "kind": "web",
+  "url": "https://docs.amd.com/r/en-US/ds978-u55c",
+  "note": "Alveo U55C data sheet DS978; LUT, register, DSP, HBM values"
+ },
+ {
+  "key": "amd_ug1393",
+  "kind": "web",
+  "url": "https://docs.amd.com/r/en-US/ug1393-vitis-application-acceleration",
+  "note": "Vitis user guide UG1393; HBM switch and sp binding"
+ },
+ {
+  "key": "nvidia_cudaq",
+  "kind": "web",
+  "url": "https://nvidia.github.io/cuda-quantum/",
+  "note": "CUDA-Q documentation; access date"
+ },
+ {
+  "key": "tiwari2026fpga30",
+  "expect": {
+   "author": "Tiwari",
+   "year": 2026,
+   "title": "Processing 30 Qubit Systems"
+  },
+  "note": "companion 30 qubit paper; Research Square preprint; under review at The Journal of Supercomputing (author statement); Crossref author order: Ali, Tiwari, Khan, Mazhar, Islur, Gupta, Kumar, Tyagi",
+  "doi": "10.21203/rs.3.rs-8581344/v1",
+  "override": {
+   "authors": [
+    [
+     "Tiwari",
+     "Abhishek"
+    ],
+    [
+     "Ali",
+     "Nasir"
+    ],
+    [
+     "Khan",
+     "Nadeem"
+    ],
+    [
+     "Mazhar",
+     "Imam"
+    ],
+    [
+     "Islur",
+     "Karan"
+    ],
+    [
+     "Gupta",
+     "Himanshu"
+    ],
+    [
+     "Kumar",
+     "Sachin"
+    ],
+    [
+     "Tyagi",
+     "Pankaj"
+    ]
+   ],
+   "reason": "author order confirmed by Nasir Ali (Tiwari first); the Research Square record lists Ali first; author statement 2026-10-08: sent back for major revision",
+   "status": "Under major revision, The Journal of Supercomputing"
+  }
+ },
+ {
+  "key": "ali2026rtl",
+  "expect": {
+   "author": "Ali",
+   "year": 2026,
+   "title": "Native RTL Quantum Statevector Simulator FP64"
+  },
+  "note": "Research Square preprint; journal status to confirm",
+  "doi": "10.21203/rs.3.rs-10115702/v1",
+  "override": {
+   "status": "Under review",
+   "reason": "author statement 2026-10-08: under review"
+  }
+ },
+ {
+  "key": "ali2026qec",
+  "expect": {
+   "author": "Ali",
+   "year": 2026,
+   "title": "Real-Time Quantum Error Correction Shor Steane"
+  },
+  "note": "Research Square preprint; journal status to confirm",
+  "doi": "10.21203/rs.3.rs-10115324/v1",
+  "override": {
+   "status": "Under major revision",
+   "reason": "author statement 2026-10-08: sent back for major revision"
+  }
+ },
+ {
+  "key": "ali2026mps",
+  "expect": {
+   "author": "Ali",
+   "year": 2026,
+   "title": "Matrix Product State Engine"
+  },
+  "note": "Research Square preprint; journal status to confirm",
+  "doi": "10.21203/rs.3.rs-10113801/v1",
+  "override": {
+   "title": "Matrix Product State Engine for {FPGA} Quantum Circuit Simulation Beyond Five Hundred Qubits",
+   "reason": "Crossref title has a missing space (QuantumCircuit) and a trailing period; author statement 2026-10-08: under review",
+   "status": "Under review"
+  }
+ },
+ {
+  "key": "niwase2023trefoil",
+  "doi": "10.1109/ICFPT59805.2023.00049",
+  "expect": {
+   "author": "Niwase",
+   "year": 2023,
+   "title": "Enormous-Scale Quantum State Vector Calculation FPGA SATA"
+  },
+  "note": "prior multi FPGA statevector system (novelty audit S4.13)"
+ },
+ {
+  "key": "wei2025qutrefoil",
+  "doi": "10.1109/TC.2024.3521546",
+  "expect": {
+   "author": "Wei",
+   "year": 2025,
+   "title": "Qu-Trefoil Large-Scale Quantum Circuit Simulator FPGA SATA"
+  },
+  "note": "prior multi FPGA statevector system (novelty audit S4.13)"
+ }
+]
