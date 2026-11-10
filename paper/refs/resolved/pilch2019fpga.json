@@ -1,0 +1,23 @@
+{
+ "source": "crossref",
+ "doi": "10.1007/s10825-018-1287-5",
+ "title": "An FPGA-based real quantum computer emulator",
+ "venue": "Journal of Computational Electronics",
+ "volume": "18",
+ "issue": "1",
+ "pages": "329-342",
+ "year": 2019,
+ "authors": [
+  [
+   "Pilch",
+   "Jakub"
+  ],
+  [
+   "D\u0142ugopolski",
+   "Jacek"
+  ]
+ ],
+ "type": "journal-article",
+ "publisher": "Springer Science and Business Media LLC",
+ "url": "https://doi.org/10.1007/s10825-018-1287-5"
+}

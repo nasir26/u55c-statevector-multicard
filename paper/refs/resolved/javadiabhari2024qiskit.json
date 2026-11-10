@@ -1,0 +1,59 @@
+{
+ "source": "arxiv",
+ "arxiv": "2405.08810",
+ "title": "Quantum computing with Qiskit",
+ "year": 2024,
+ "authors": [
+  [
+   "Javadi-Abhari",
+   "Ali"
+  ],
+  [
+   "Treinish",
+   "Matthew"
+  ],
+  [
+   "Krsulich",
+   "Kevin"
+  ],
+  [
+   "Wood",
+   "Christopher J."
+  ],
+  [
+   "Lishman",
+   "Jake"
+  ],
+  [
+   "Gacon",
+   "Julien"
+  ],
+  [
+   "Martiel",
+   "Simon"
+  ],
+  [
+   "Nation",
+   "Paul D."
+  ],
+  [
+   "Bishop",
+   "Lev S."
+  ],
+  [
+   "Cross",
+   "Andrew W."
+  ],
+  [
+   "Johnson",
+   "Blake R."
+  ],
+  [
+   "Gambetta",
+   "Jay M."
+  ]
+ ],
+ "doi": null,
+ "journal_ref": null,
+ "url": "https://arxiv.org/abs/2405.08810"
+}

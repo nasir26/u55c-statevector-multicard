@@ -1,0 +1,19 @@
+{
+ "source": "crossref",
+ "doi": "10.1137/s0097539795293172",
+ "title": "Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer",
+ "venue": "SIAM Journal on Computing",
+ "volume": "26",
+ "issue": "5",
+ "pages": "1484-1509",
+ "year": 1997,
+ "authors": [
+  [
+   "Shor",
+   "Peter W."
+  ]
+ ],
+ "type": "journal-article",
+ "publisher": "Society for Industrial & Applied Mathematics (SIAM)",
+ "url": "https://doi.org/10.1137/s0097539795293172"
+}

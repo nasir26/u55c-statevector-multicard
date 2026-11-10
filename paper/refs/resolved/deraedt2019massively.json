@@ -1,0 +1,47 @@
+{
+ "source": "crossref",
+ "doi": "10.1016/j.cpc.2018.11.005",
+ "title": "Massively parallel quantum computer simulator, eleven years later",
+ "venue": "Computer Physics Communications",
+ "volume": "237",
+ "issue": null,
+ "pages": "47-61",
+ "year": 2019,
+ "authors": [
+  [
+   "De Raedt",
+   "Hans"
+  ],
+  [
+   "Jin",
+   "Fengping"
+  ],
+  [
+   "Willsch",
+   "Dennis"
+  ],
+  [
+   "Willsch",
+   "Madita"
+  ],
+  [
+   "Yoshioka",
+   "Naoki"
+  ],
+  [
+   "Ito",
+   "Nobuyasu"
+  ],
+  [
+   "Yuan",
+   "Shengjun"
+  ],
+  [
+   "Michielsen",
+   "Kristel"
+  ]
+ ],
+ "type": "journal-article",
+ "publisher": "Elsevier BV",
+ "url": "https://doi.org/10.1016/j.cpc.2018.11.005"
+}

@@ -1,0 +1,417 @@
+{
+ "mahmud2019scaling": {
+  "paperId": "e51904e76f1633d1f8516d46c590b9daaf7bb0bd",
+  "title": "Scaling reconfigurable emulation of quantum algorithms at high precision and high throughput",
+  "venue": "Quantum Engineering",
+  "year": 2019,
+  "openAccessPdf": {
+   "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/que2.19",
+   "status": "BRONZE",
+   "license": null,
+   "disclaimer": "Notice: Paper or abstract available at https://api.unpaywall.org/v2/10.1002/QUE2.19?email=<INSERT_YOUR_EMAIL> or https://doi.org/10.1002/QUE2.19, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+  },
+  "authors": [
+   {
+    "authorId": "67063277",
+    "name": "Naveed Mahmud"
+   },
+   {
+    "authorId": "1405755103",
+    "name": "E. El-Araby"
+   },
+   {
+    "authorId": "2285544996",
+    "name": "David Caliga"
+   }
+  ],
+  "abstract": null
+ },
+ "pilch2019fpga": {
+  "paperId": "7ef04572a08ce9919ccbe599a82e4f38558f9e77",
+  "title": "An FPGA-based real quantum computer emulator",
+  "venue": "Journal of Computational Electronics",
+  "year": 2018,
+  "openAccessPdf": {
+   "url": "https://link.springer.com/content/pdf/10.1007/s10825-018-1287-5.pdf",
+   "status": "HYBRID",
+   "license": "CCBY",
+   "disclaimer": "Notice: Paper or abstract available at https://api.unpaywall.org/v2/10.1007/s10825-018-1287-5?email=<INSERT_YOUR_EMAIL> or https://doi.org/10.1007/s10825-018-1287-5, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+  },
+  "authors": [
+   {
+    "authorId": "2230077574",
+    "name": "Jakub Pilch"
+   },
+   {
+    "authorId": "2699442",
+    "name": "J. Dlugopolski"
+   }
+  ],
+  "abstract": "While we cannot efficiently emulate quantum algorithms on classical architectures, we can move the weight of complexity from time to hardware resources. This paper describes a proposition of a universal and scalable quantum computer emulator, in which the FPGA hardware emulates the behavior of a real quantum system, capable of running quantum algorithms while maintaining their natural time complexity. The article also shows the proposed quantum emulator architecture, exposing a standard programming interface, and working results of an implementation of an exemplary quantum algorithm."
+ },
+ "khalid2004fpga": {
+  "paperId": "91edfa1b96961b3779d23d277d0fffadfac58615",
+  "title": "FPGA emulation of quantum circuits",
+  "venue": "IEEE International Conference on Computer Design: VLSI in Computers and Processors, 2004. ICCD 2004. Proceedings.",
+  "year": 2004,
+  "openAccessPdf": {
+   "url": "http://escholarship.mcgill.ca/downloads/6m311p64r",
+   "status": "GREEN",
+   "license": null,
+   "disclaimer": "Notice: The following paper fields have been elided by the publisher: {'abstract'}. Paper or abstract available at https://api.unpaywall.org/v2/10.1109/ICCD.2004.1347938?email=<INSERT_YOUR_EMAIL> or https://doi.org/10.1109/ICCD.2004.1347938, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+  },
+  "authors": [
+   {
+    "authorId": "2057886735",
+    "name": "A. U. Khalid"
+   },
+   {
+    "authorId": "1694348",
+    "name": "\u017d. \u017dili\u0107"
+   },
+   {
+    "authorId": "143697973",
+    "name": "K. Radecka"
+   }
+  ],
+  "abstract": null
+ },
+ "pcq2024": {
+  "paperId": "16426b67c45adc672ce8f086f8368900188a4e99",
+  "title": "PCQ: Parallel Compact Quantum Circuit Simulation",
+  "venue": "IEEE Symposium on Field-Programmable Custom Computing Machines",
+  "year": 2024,
+  "openAccessPdf": {
+   "url": "",
+   "status": "CLOSED",
+   "license": null,
+   "disclaimer": "Notice: Paper or abstract available at https://api.unpaywall.org/v2/10.1109/FCCM60383.2024.00013?email=<INSERT_YOUR_EMAIL> or https://doi.org/10.1109/FCCM60383.2024.00013, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+  },
+  "authors": [
+   {
+    "authorId": "2320768200",
+    "name": "Shuang Liang"
+   },
+   {
+    "authorId": "2319569511",
+    "name": "Yuncheng Lu"
+   },
+   {
+    "authorId": "144588178",
+    "name": "Ce Guo"
+   },
+   {
+    "authorId": "2286390735",
+    "name": "Wayne Luk"
+   },
+   {
+    "authorId": "2259113752",
+    "name": "Paul H. J. Kelly"
+   }
+  ],
+  "abstract": "Since quantum computers are not readily available, much quantum computing research such as quantum algorithm verification has to be conducted on classical computer platforms. While many quantum circuit simulators have been developed on CPUs and GPUs, the potential of FPGAs as a platform with parallel computing capabilities and high energy efficiency has not been fully explored. This paper describes a novel approach with two modes of data movement optimization for an FPGA-based parallel pipelined dataflow architecture targeting a compact computation format. A data decoupling method is adapted to partition computing tasks and data into non-interacting sub- sets, significantly reducing external data interaction overhead. The proposed approach shows significant promise in improving performance and energy efficiency compared with existing state vector based CPU, GPU, and FPGA implementations."
+ },
+ "chen2018sixtyfour": {
+  "paperId": "c06aee4ff86a26e0bba124cbc1e5b9b15ac59c49",
+  "title": "64-qubit quantum circuit simulation.",
+  "venue": "Science Bulletin",
+  "year": 2018,
+  "openAccessPdf": {
+   "url": "https://arxiv.org/pdf/1802.06952",
+   "status": "GREEN",
+   "license": null,
+   "disclaimer": "Notice: Paper or abstract available at https://arxiv.org/abs/1802.06952, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+  },
+  "authors": [
+   {
+    "authorId": "2111606340",
+    "name": "Zhao-Yun Chen"
+   },
+   {
+    "authorId": "2282956777",
+    "name": "Qi Zhou"
+   },
+   {
+    "authorId": "2056231676",
+    "name": "Cheng Xue"
+   },
+   {
+    "authorId": "2112083242",
+    "name": "Xia Yang"
+   },
+   {
+    "authorId": "3081173",
+    "name": "Guangnan Guo"
+   },
+   {
+    "authorId": "2307287835",
+    "name": "Guo-Ping Guo"
+   }
+  ],
+  "abstract": "Classical simulations of quantum circuits are limited in both space and time when the qubit count is above 50, the realm where quantum supremacy reigns. However, recently, for the low depth circuit with more than 50 qubits, there are several methods of simulation proposed by teams at Google and IBM. Here, we present a scheme of simulation which can extract a large amount of measurement outcomes within a short time, achieving a 64-qubit simulation of a universal random circuit of depth 22 using a 128-node cluster, and 56- and 42-qubit circuits on a single PC. We also estimate that a 72-qubit circuit of depth 23 can be simulated in about 16\u202fh on a supercomputer identical to that used by the IBM team. Moreover, the simulation processes are exceedingly separable, hence parallelizable, involving just a few inter-process communications. Our work enables simulating more qubits with less hardware burden and provides a new perspective for classical simulations."
+ },
+ "haner2017petabyte": {
+  "paperId": "dca2fdae1a188467371ca649603f019ec05e76d8",
+  "title": "0.5 Petabyte Simulation of a 45-Qubit Quantum Circuit",
+  "venue": "International Conference for High Performance Computing, Networking, Storage and Analysis",
+  "year": 2017,
+  "openAccessPdf": {
+   "url": "https://arxiv.org/pdf/1704.01127",
+   "status": "GREEN",
+   "license": null,
+   "disclaimer": "Notice: Paper or abstract available at https://arxiv.org/abs/1704.01127, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+  },
+  "authors": [
+   {
+    "authorId": "2489201467",
+    "name": "Thomas H\u00e4ner"
+   },
+   {
+    "authorId": "3393324",
+    "name": "Damian S. Steiger"
+   }
+  ],
+  "abstract": "Near-term quantum computers will soon reach sizes that are challenging to directly simulate, even when employing the most powerful supercomputers. Yet, the ability to simulate these early devices using classical computers is crucial for calibration, validation, and benchmarking. In order to make use of the full potential of systems featuring multi- and many-core processors, we use automatic code generation and optimization of compute kernels, which also enables performance portability. We apply a scheduling algorithm to quantum supremacy circuits in order to reduce the required communication and simulate a 45-qubit circuit on the Cori II supercomputer using 8, 192 nodes and 0.5 petabytes of memory. To our knowledge, this constitutes the largest quantum circuit simulation to this date. Our highly-tuned kernels in combination with the reduced communication requirements allow an improvement in time-to-solution over state-of-the-art simulations by more than an order of magnitude at every scale. CCS CONCEPTS Applied computing $\\rightarrow$ Physics;"
+ },
+ "deraedt2019massively": {
+  "paperId": "a3085e2f6a41a99b2c530e454dc1e513348602f3",
+  "title": "Massively parallel quantum computer simulator, eleven years later",
+  "venue": "Computer Physics Communications",
+  "year": 2018,
+  "openAccessPdf": {
+   "url": "https://www.sciencedirect.com/science/article/pii/S0010465518303977/pdf",
+   "status": "HYBRID",
+   "license": "CCBYNCND",
+   "disclaimer": "Notice: Paper or abstract available at https://arxiv.org/abs/1805.04708, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+  },
+  "authors": [
+   {
+    "authorId": "2489335720",
+    "name": "H. De Raedt"
+   },
+   {
+    "authorId": "8920358",
+    "name": "F. Jin"
+   },
+   {
+    "authorId": "25715102",
+    "name": "D. Willsch"
+   },
+   {
+    "authorId": "25708208",
+    "name": "M. Nocon"
+   },
+   {
+    "authorId": "48658459",
+    "name": "N. Yoshioka"
+   },
+   {
+    "authorId": "145522432",
+    "name": "N. Ito"
+   },
+   {
+    "authorId": "3415488",
+    "name": "S. Yuan"
+   },
+   {
+    "authorId": "1861552",
+    "name": "K. Michielsen"
+   }
+  ],
+  "abstract": "A revised version of the massively parallel simulator of a universal quantum computer, described in this journal eleven years ago, is used to benchmark various gate-based quantum algorithms on some of the most powerful supercomputers that exist today. Adaptive encoding of the wave function reduces the memory requirement by a factor of eight, making it possible to simulate universal quantum computers with up to 48 qubits on the Sunway TaihuLight and on the K computer. The simulator exhibits close-to-ideal weak-scaling behavior on the Sunway TaihuLight, on the K computer, on an IBM Blue Gene/Q, and on Intel Xeon based clusters, implying that the combination of parallelization and hardware can track the exponential scaling due to the increasing number of qubits. Results of executing simple quantum circuits and Shor's factorization algorithm on quantum computers containing up to 48 qubits are presented. (C) 2018 The Author(s). Published by Elsevier B.V."
+ },
+ "zhang2021hyquas": {
+  "paperId": "325e893d492fb8c1b5fe53133d1f75dc2ea2f409",
+  "title": "HyQuas: hybrid partitioner based quantum circuit simulation system on GPU",
+  "venue": "International Conference on Supercomputing",
+  "year": 2021,
+  "openAccessPdf": {
+   "url": "https://dl.acm.org/doi/pdf/10.1145/3447818.3460357",
+   "status": "BRONZE",
+   "license": null,
+   "disclaimer": "Notice: Paper or abstract available at https://api.unpaywall.org/v2/10.1145/3447818.3460357?email=<INSERT_YOUR_EMAIL> or https://doi.org/10.1145/3447818.3460357, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+  },
+  "authors": [
+   {
+    "authorId": "2111574245",
+    "name": "Chen Zhang"
+   },
+   {
+    "authorId": "2089533594",
+    "name": "Ze-Yu Song"
+   },
+   {
+    "authorId": "2130322731",
+    "name": "Haojie Wang"
+   },
+   {
+    "authorId": "2106930422",
+    "name": "Kaiyuan Rong"
+   },
+   {
+    "authorId": "2467444",
+    "name": "Jidong Zhai"
+   }
+  ],
+  "abstract": "Quantum computing has shown its strong potential in solving certain important problems. Due to the intrinsic limitations of current real quantum computers, quantum circuit simulation still plays an important role in both research and development of quantum computing. GPU-based quantum circuit simulation has been explored due to GPU's high computation capability. Despite previous efforts, existing quantum circuit simulation systems usually rely on a single method to improve poor data locality caused by complex quantum entanglement. However, we observe that existing simulation methods show significantly different performance for different circuit patterns. The optimal performance cannot be obtained only with any single method. To address these challenges, we propose HyQuas, a \\textbf{Hy}brid partitioner based \\textbf{Qua}ntum circuit \\textbf{S}imulation system on GPU, which can automatically select the suitable simulation method for different parts of a given quantum circuit according to its pattern. Moreover, to make better support for HyQuas, we also propose two highly optimized methods, OShareMem and TransMM, as optional choices of HyQuas. We further propose a GPU-centric communication pipelining approach for effective distributed simulation. Experimental results show that HyQuas can achieve up to 10.71 x speedup on a single GPU and 227 x speedup on a GPU cluster over state-of-the-art quantum circuit simulation systems."
+ },
+ "bayraktar2023cuquantum": {
+  "paperId": "877b480f493802eabba3c21a0ab07c6de36d1d35",
+  "title": "cuQuantum SDK: A High-Performance Library for Accelerating Quantum Science",
+  "venue": "International Conference on Quantum Computing and Engineering",
+  "year": 2023,
+  "openAccessPdf": {
+   "url": "",
+   "status": "CLOSED",
+   "license": null,
+   "disclaimer": "Notice: Paper or abstract available at https://arxiv.org/abs/2308.01999, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+  },
+  "authors": [
+   {
+    "authorId": "2805668",
+    "name": "H. Bayraktar"
+   },
+   {
+    "authorId": "145934795",
+    "name": "A. Charara"
+   },
+   {
+    "authorId": "2087098410",
+    "name": "David Clark"
+   },
+   {
+    "authorId": "2240577951",
+    "name": "S. Cohen"
+   },
+   {
+    "authorId": "24372348",
+    "name": "Timothy B. Costa"
+   },
+   {
+    "authorId": "46232139",
+    "name": "Yao-Lung L. Fang"
+   },
+   {
+    "authorId": "2489658262",
+    "name": "Yang Gao"
+   },
+   {
+    "authorId": "2228352484",
+    "name": "J. Guan"
+   },
+   {
+    "authorId": "1875652",
+    "name": "John A. Gunnels"
+   },
+   {
+    "authorId": "2168650",
+    "name": "Azzam Haidar"
+   },
+   {
+    "authorId": "20592707",
+    "name": "Andreas Hehn"
+   },
+   {
+    "authorId": "2229577130",
+    "name": "Markus Hohnerbach"
+   },
+   {
+    "authorId": "2111038806",
+    "name": "Matthew T. Jones"
+   },
+   {
+    "authorId": "2229574974",
+    "name": "Tom Lubowe"
+   },
+   {
+    "authorId": "2174314",
+    "name": "Dmitry I. Lyakh"
+   },
+   {
+    "authorId": "12673640",
+    "name": "S. Morino"
+   },
+   {
+    "authorId": "8407032",
+    "name": "P. Springer"
+   },
+   {
+    "authorId": "3908420",
+    "name": "Sam W. Stanwyck"
+   },
+   {
+    "authorId": "66617964",
+    "name": "I. Terentyev"
+   },
+   {
+    "authorId": "117424649",
+    "name": "S. Varadhan"
+   },
+   {
+    "authorId": "2113384206",
+    "name": "Jonathan Wong"
+   },
+   {
+    "authorId": "1452352769",
+    "name": "Takuma Yamaguchi"
+   }
+  ],
+  "abstract": "We present the NVIDIA cuQuantum SDK [1], a state-of-the-art library of composable primitives for GPU-accelerated quantum circuit simulations. As the size of quantum devices continues to increase, making their classical simulation progressively more difficult, the availability of fast and scalable quantum circuit simulators becomes vital for quantum algorithm developers, as well as quantum hardware engineers focused on the validation and optimization of quantum devices. The cuQuantum SDK was created to accelerate and scale up quantum circuit simulators developed by the quantum information science community by enabling them to utilize efficient scalable software building blocks optimized for NVIDIA GPU-based platforms. The functional building blocks provided cover the needs of both state vector- and tensor network- based simulators, including approximate tensor network simulation methods based on matrix product state, projected entangled pair state, and other factorized tensor representations. By leveraging the enormous computing power of the latest NVIDIA GPU architectures, quantum circuit simulators that have adopted the cuQuantum SDK demonstrate significant acceleration, compared to CPU-only execution, for both the state vector and tensor network simulation methods. Furthermore, by utilizing the parallel primitives available in the cuQuantum SDK, one can easily transition to distributed GPU-accelerated platforms, including those furnished by cloud service providers and high-performance computing systems deployed by supercomputing centers, extending the scale of possible quantum circuit simulations. The rich capabilities provided by the cuQuantum SDK are conveniently made available via both Python and C application programming interfaces, where the former is directly targeting a broad Python quantum community and the latter allows tight integration with simulators written in any programming language."
+ },
+ "imamura2022mpiqulacs": {
+  "paperId": "2fab54b0672b228495d0c79eed7d2104269b1e7f",
+  "title": "mpiQulacs: A Distributed Quantum Computer Simulator for A64FX-based Cluster Systems",
+  "venue": "arXiv.org",
+  "year": 2022,
+  "openAccessPdf": {
+   "url": "http://arxiv.org/pdf/2203.16044",
+   "status": "GREEN",
+   "license": null,
+   "disclaimer": "Notice: Paper or abstract available at https://arxiv.org/abs/2203.16044, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+  },
+  "authors": [
+   {
+    "authorId": "1996787",
+    "name": "S. Imamura"
+   },
+   {
+    "authorId": "52292770",
+    "name": "Masafumi Yamazaki"
+   },
+   {
+    "authorId": "1753593369",
+    "name": "Takumi Honda"
+   },
+   {
+    "authorId": "2249813",
+    "name": "A. Kasagi"
+   },
+   {
+    "authorId": "1814141",
+    "name": "Akihiro Tabuchi"
+   },
+   {
+    "authorId": "2160712347",
+    "name": "Hiroshi Nakao"
+   },
+   {
+    "authorId": "3358242",
+    "name": "Naoto Fukumoto"
+   },
+   {
+    "authorId": "26813472",
+    "name": "Kohta Nakashima"
+   }
+  ],
+  "abstract": "Quantum computer simulators running on classical computers are essential for developing real quantum computers and emerging quantum applications. In particular, state vector simulators, which store a full state vector in memory and update it in every quantum operation, are available to simulate an arbitrary form of quantum circuits, debug quantum applications, and validate future quantum computers. However, the time and space complexity grows exponentially with the number of qubits and easily exceeds the capability of a single machine. Therefore, we develop a distributed state vector simulator, $mpiQulacs$, that is optimized for large-scale simulation on A64FX-based cluster systems. A64FX is an ARM-based CPU that is also equipped in the world's top Fugaku supercomputer. We evaluate weak and strong scaling of mpiQulacs with up to 36 qubits on a new 64-node A64FX-based cluster system named $Todoroki$. By comparing mpiQulacs with existing distributed state vector simulators, we show that mpiQulacs achieves the highest performance for large-scale simulation on tens of nodes while sustaining a nearly ideal scalability. Besides, we define a new metric, $quantum B/F ratio$, and use it to demonstrate that mpiQulacs running on Todoroki fits the requirements of distributed state vector simulation rather than the existing simulators running on general purpose CPU-based or GPU-based cluster systems."
+ },
+ "podobas2023q2logic": {
+  "abstract": "Quantum computing is emerging as an important (but radical) technology that might take us beyond Moore's law for certain applications. Today, in parallel with improving quantum computers, computer scientists are relying heavily on quantum circuit simulators to develop algorithms. Most existing quantum circuit simulators run on general-purpose CPUs or GPUs. However, at the same time, quantum circuits themselves offer multiple opportunities for parallelization, some of which could map better to other architecture -- architectures such as reconfigurable systems. In this early work, we created a quantum circuit simulator system called Q2Logic. Q2Logic is a coarse-grained reconfigurable architecture (CGRA) implemented as an overlay on Field-Programmable Gate Arrays (FPGAs), but specialized towards quantum simulations. We described how Q2Logic has been created and reveal implementation details, limitations, and opportunities. We end the study by empirically comparing the performance of Q2Logic (running on a Intel Agilex FPGA) against the state-of-the-art framework SVSim (running on a modern processor), showing improvements in three large circuits (#qbit=27), where Q2Logic can be up-to ~7x faster."
+ },
+ "belfore2024scalable": {
+  "abstract": "A quantum computing simulation provides the opportunity to explore the behaviors of quantum circuits, study the properties of quantum gates, and develop quantum computing algorithms. Simulating quantum circuits requires geometric time and space complexities, impacting the size of the quantum circuit that can be simulated as well as the respective time required to simulate a particular circuit. Applying the parallelism inherent in the simulation and crafting custom architectures, larger quantum circuits can be simulated. A scalable accelerator architecture is proposed to provide a high performance, highly parallel, accelerator. Among the challenges of creating a scalable architecture is managing parallelism, efficiently routing quantum state components for gate evaluation, and measurement. An example is demonstrated on an Intel Agilex field programmable gate array (FPGA)."
+ },
+ "smelyanskiy2016qhipster": {
+  "abstract": "We present qHiPSTER, the Quantum High Performance Software Testing Environment. qHiPSTER is a distributed high-performance implementation of a quantum simulator on a classical computer, that can simulate general single-qubit gates and two-qubit controlled gates. We perform a number of single- and multi-node optimizations, including vectorization, multi-threading, cache blocking, as well as overlapping computation with communication. Using the TACC Stampede supercomputer, we simulate quantum circuits (\"quantum software\") of up to 40 qubits. We carry out a detailed performance analysis to show that our simulator achieves both high performance and high hardware efficiency, limited only by the sustainable memory and network bandwidth of the machine."
+ }
+}

@@ -1,0 +1,69 @@
+===============================================================================
+Version:    v++ v2023.2 (64-bit)
+Build:      SW Build 4026344 on 2023-10-11-15:42:10
+Copyright:  Copyright 1986-2023 Xilinx, Inc. All Rights Reserved.
+Created:    Wed Oct  7 11:59:16 2026
+===============================================================================
+
+-------------------------------------------------------------------------------
+Design Name:             sv128_engine
+Target Device:           xilinx:u55c:gen3x16_xdma_3:202210.1
+Target Clock:            300.000000MHz
+Total number of kernels: 1
+-------------------------------------------------------------------------------
+
+Kernel Summary
+Kernel Name   Type  Target              OpenCL Library  Compute Units
+------------  ----  ------------------  --------------  -------------
+sv128_engine  c     fpga0:OCL_REGION_0  sv128_engine    1
+
+
+-------------------------------------------------------------------------------
+OpenCL Binary:     sv128_engine
+Kernels mapped to: clc_region
+
+Timing Information (MHz)
+Compute Unit    Kernel Name   Module Name                             Target Frequency  Estimated Frequency
+--------------  ------------  --------------------------------------  ----------------  -------------------
+sv128_engine_1  sv128_engine  sv128_engine_Pipeline_VITIS_LOOP_308_1  300.300293        411.015198
+sv128_engine_1  sv128_engine  run_pass_Block_entry4_proc              300.300293        inf
+sv128_engine_1  sv128_engine  reader_Pipeline_SUBS_WORDS              300.300293        411.015198
+sv128_engine_1  sv128_engine  reader                                  300.300293        411.015198
+sv128_engine_1  sv128_engine  compute_Pipeline_PAIRS                  300.300293        383.582642
+sv128_engine_1  sv128_engine  compute                                 300.300293        383.582642
+sv128_engine_1  sv128_engine  run_pass_Block_entry47_proc             300.300293        inf
+sv128_engine_1  sv128_engine  writer_Pipeline_SUBS_WORDS              300.300293        411.015198
+sv128_engine_1  sv128_engine  writer                                  300.300293        411.015198
+sv128_engine_1  sv128_engine  run_pass                                300.300293        319.182892
+sv128_engine_1  sv128_engine  sv128_engine                            300.300293        319.182892
+
+Latency Information
+Compute Unit    Kernel Name   Module Name                             Start Interval  Best (cycles)  Avg (cycles)  Worst (cycles)  Best (absolute)  Avg (absolute)  Worst (absolute)
+--------------  ------------  --------------------------------------  --------------  -------------  ------------  --------------  ---------------  --------------  ----------------
+sv128_engine_1  sv128_engine  sv128_engine_Pipeline_VITIS_LOOP_308_1  108             108            108           108             0.360 us         0.360 us        0.360 us
+sv128_engine_1  sv128_engine  run_pass_Block_entry4_proc              0               0              0             0               0 ns             0 ns            0 ns
+sv128_engine_1  sv128_engine  reader_Pipeline_SUBS_WORDS              undef           undef          undef         undef           undef            undef           undef
+sv128_engine_1  sv128_engine  reader                                  undef           undef          undef         undef           undef            undef           undef
+sv128_engine_1  sv128_engine  compute_Pipeline_PAIRS                  549             549            549           549             1.830 us         1.830 us        1.830 us
+sv128_engine_1  sv128_engine  compute                                 undef           undef          undef         undef           undef            undef           undef
+sv128_engine_1  sv128_engine  run_pass_Block_entry47_proc             0               0              0             0               0 ns             0 ns            0 ns
+sv128_engine_1  sv128_engine  writer_Pipeline_SUBS_WORDS              undef           undef          undef         undef           undef            undef           undef
+sv128_engine_1  sv128_engine  writer                                  undef           undef          undef         undef           undef            undef           undef
+sv128_engine_1  sv128_engine  run_pass                                undef           undef          undef         undef           undef            undef           undef
+sv128_engine_1  sv128_engine  sv128_engine                            undef           undef          undef         undef           undef            undef           undef
+
+Area Information
+Compute Unit    Kernel Name   Module Name                             FF     LUT    DSP  BRAM  URAM
+--------------  ------------  --------------------------------------  -----  -----  ---  ----  ----
+sv128_engine_1  sv128_engine  sv128_engine_Pipeline_VITIS_LOOP_308_1  1413   3236   0    0     0
+sv128_engine_1  sv128_engine  run_pass_Block_entry4_proc              130    47     0    0     0
+sv128_engine_1  sv128_engine  reader_Pipeline_SUBS_WORDS              1067   1413   0    0     0
+sv128_engine_1  sv128_engine  reader                                  1962   11308  0    0     0
+sv128_engine_1  sv128_engine  compute_Pipeline_PAIRS                  35653  23279  0    0     0
+sv128_engine_1  sv128_engine  compute                                 37133  24424  0    16    0
+sv128_engine_1  sv128_engine  run_pass_Block_entry47_proc             130    47     0    0     0
+sv128_engine_1  sv128_engine  writer_Pipeline_SUBS_WORDS              847    2403   0    0     0
+sv128_engine_1  sv128_engine  writer                                  2047   12307  0    0     0
+sv128_engine_1  sv128_engine  run_pass                                41852  48711  0    76    0
+sv128_engine_1  sv128_engine  sv128_engine                            52723  71874  0    92    0
+-------------------------------------------------------------------------------

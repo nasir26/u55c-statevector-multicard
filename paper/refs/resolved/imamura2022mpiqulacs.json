@@ -1,0 +1,43 @@
+{
+ "source": "arxiv",
+ "arxiv": "2203.16044",
+ "title": "mpiQulacs: A Distributed Quantum Computer Simulator for A64FX-based Cluster Systems",
+ "year": 2022,
+ "authors": [
+  [
+   "Imamura",
+   "Satoshi"
+  ],
+  [
+   "Yamazaki",
+   "Masafumi"
+  ],
+  [
+   "Honda",
+   "Takumi"
+  ],
+  [
+   "Kasagi",
+   "Akihiko"
+  ],
+  [
+   "Tabuchi",
+   "Akihiro"
+  ],
+  [
+   "Nakao",
+   "Hiroshi"
+  ],
+  [
+   "Fukumoto",
+   "Naoto"
+  ],
+  [
+   "Nakashima",
+   "Kohta"
+  ]
+ ],
+ "doi": null,
+ "journal_ref": null,
+ "url": "https://arxiv.org/abs/2203.16044"
+}

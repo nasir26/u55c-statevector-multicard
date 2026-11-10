@@ -1,0 +1,23 @@
+{
+ "source": "crossref",
+ "doi": "10.1137/050644756",
+ "title": "Simulating Quantum Computation by Contracting Tensor Networks",
+ "venue": "SIAM Journal on Computing",
+ "volume": "38",
+ "issue": "3",
+ "pages": "963-981",
+ "year": 2008,
+ "authors": [
+  [
+   "Markov",
+   "Igor L."
+  ],
+  [
+   "Shi",
+   "Yaoyun"
+  ]
+ ],
+ "type": "journal-article",
+ "publisher": "Society for Industrial & Applied Mathematics (SIAM)",
+ "url": "https://doi.org/10.1137/050644756"
+}

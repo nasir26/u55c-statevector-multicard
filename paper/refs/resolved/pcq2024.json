@@ -1,0 +1,35 @@
+{
+ "source": "crossref",
+ "doi": "10.1109/fccm60383.2024.00013",
+ "title": "PCQ: Parallel Compact Quantum Circuit Simulation",
+ "venue": "2024 IEEE 32nd Annual International Symposium on Field-Programmable Custom Computing Machines (FCCM)",
+ "volume": null,
+ "issue": null,
+ "pages": "24-31",
+ "year": 2024,
+ "authors": [
+  [
+   "Liang",
+   "Shuang"
+  ],
+  [
+   "Lu",
+   "Yuncheng"
+  ],
+  [
+   "Guo",
+   "Ce"
+  ],
+  [
+   "Luk",
+   "Wayne"
+  ],
+  [
+   "Kelly",
+   "Paul H. J."
+  ]
+ ],
+ "type": "proceedings-article",
+ "publisher": "IEEE",
+ "url": "https://doi.org/10.1109/fccm60383.2024.00013"
+}

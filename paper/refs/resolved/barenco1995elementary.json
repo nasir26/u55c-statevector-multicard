@@ -1,0 +1,51 @@
+{
+ "source": "crossref",
+ "doi": "10.1103/physreva.52.3457",
+ "title": "Elementary gates for quantum computation",
+ "venue": "Physical Review A",
+ "volume": "52",
+ "issue": "5",
+ "pages": "3457-3467",
+ "year": 1995,
+ "authors": [
+  [
+   "Barenco",
+   "Adriano"
+  ],
+  [
+   "Bennett",
+   "Charles H."
+  ],
+  [
+   "Cleve",
+   "Richard"
+  ],
+  [
+   "DiVincenzo",
+   "David P."
+  ],
+  [
+   "Margolus",
+   "Norman"
+  ],
+  [
+   "Shor",
+   "Peter"
+  ],
+  [
+   "Sleator",
+   "Tycho"
+  ],
+  [
+   "Smolin",
+   "John A."
+  ],
+  [
+   "Weinfurter",
+   "Harald"
+  ]
+ ],
+ "type": "journal-article",
+ "publisher": "American Physical Society (APS)",
+ "url": "https://doi.org/10.1103/physreva.52.3457"
+}

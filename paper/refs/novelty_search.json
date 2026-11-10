@@ -1,0 +1,224 @@
+[
+ [
+  "crossref",
+  2026,
+  "Multi-FPGA Quantum Circuit Simulation: ADistributed Statevector Architecture on FourXilinx Alveo U55C Accelerators",
+  "10.21203/rs.3.rs-10128153/v1"
+ ],
+ [
+  "crossref",
+  2026,
+  "Scalable Quantum Circuit Simulation via Circuit Cutting and FPGA Acceleration",
+  "10.1145/3806645.3816155"
+ ],
+ [
+  "crossref",
+  2025,
+  "FPGA-Based Syndrome Decoder for Quantum Error Correction: Design and Simulation",
+  "10.36227/techrxiv.174063286.68174234/v1"
+ ],
+ [
+  "crossref",
+  2026,
+  "Multi-channel quantum true random number generator based on CMOS and FPGA technologies",
+  "10.2139/ssrn.6116969"
+ ],
+ [
+  "crossref",
+  2018,
+  "An FPGA-based quantum circuit emulation framework using heisenberg representation",
+  "10.1142/s0219749918500521"
+ ],
+ [
+  "crossref",
+  2018,
+  "An FPGA-based real quantum computer emulator",
+  "10.1007/s10825-018-1287-5"
+ ],
+ [
+  "crossref",
+  2024,
+  "FPGA-Based Quantum Emulator for Surface Code",
+  "10.1109/ictc62082.2024.10827261"
+ ],
+ [
+  "crossref",
+  2017,
+  "FPGA quantum computing emulator using high level design tools",
+  "10.23919/sase-case.2017.8115369"
+ ],
+ [
+  "crossref",
+  2024,
+  "Project and Implementation of a Quantum Logic Gate Emulator on FPGA Using a Model-Based Design Approach",
+  "10.1109/access.2024.3377458"
+ ],
+ [
+  "crossref",
+  2026,
+  "Testing an FPGA-based quantum bit emulator as a random number generator",
+  "10.24425/opelre.2026.157819"
+ ],
+ [
+  "crossref",
+  2025,
+  "A Novel Data Representation Towards Efficient FPGA-based Quantum Computer Simulation",
+  "10.1109/ismvl64713.2025.00031"
+ ],
+ [
+  "crossref",
+  2026,
+  "Quantum at the Edge: Scalable Standalone FPGA Emulator for QAOA\u2013based Weighted-MaxCut",
+  "10.1109/tc.2026.3724836"
+ ],
+ [
+  "crossref",
+  2025,
+  "Optical control system for quantum bit emulator based on green laser, AOM modulators and FPGA technology",
+  "10.24425/opelre.2025.157332"
+ ],
+ [
+  "crossref",
+  2018,
+  "FPGA-based Digital Quantum Coprocessor",
+  "10.23939/acps2018.02.067"
+ ],
+ [
+  "crossref",
+  2020,
+  "Towards Lattice Quantum Chromodynamics on FPGA devices",
+  "10.1016/j.cpc.2019.107029"
+ ],
+ [
+  "crossref",
+  2022,
+  "Quantum Circuit Simulator based on FPGA",
+  "10.1109/ictc55196.2022.9952408"
+ ],
+ [
+  "crossref",
+  2025,
+  "Qu-Trefoil: Large-Scale Quantum Circuit Simulator Working on FPGA With SATA Storages",
+  "10.1109/tc.2024.3521546"
+ ],
+ [
+  "crossref",
+  2026,
+  "A Native RTL Quantum Statevector Simulator in FP64 on an HBM-Equipped FPGA",
+  "10.21203/rs.3.rs-10115702/v1"
+ ],
+ [
+  "crossref",
+  2026,
+  "FPGA Based Quantum Circuit Simulator: Processing 30 Qubit Systems",
+  "10.21203/rs.3.rs-8581344/v1"
+ ],
+ [
+  "crossref",
+  2023,
+  "Quantum AI simulator using a hybrid CPU\u2013FPGA approach",
+  "10.1038/s41598-023-34600-2"
+ ],
+ [
+  "crossref",
+  2023,
+  "Enormous-Scale Quantum State Vector Calculation with FPGA-accelerated SATA storages",
+  "10.1109/icfpt59805.2023.00049"
+ ],
+ [
+  "crossref",
+  2024,
+  "A data compressor for FPGA-based state vector quantum simulators",
+  "10.1145/3665283.3665293"
+ ],
+ [
+  "crossref",
+  2023,
+  "Quantum State Tomography in FPGA",
+  "10.1364/quantum.2023.qtu3a.1"
+ ],
+ [
+  "crossref",
+  2021,
+  "FPGA-Accelerated Quantum Computing Emulation and Quantum Key Distillation",
+  "10.1109/mm.2021.3085431"
+ ],
+ [
+  "crossref",
+  2020,
+  "Emulation of high-performance correlation-based quantum clustering algorithm for two-dimensional data on FPGA",
+  "10.1007/s11128-020-02683-9"
+ ],
+ [
+  "crossref",
+  2025,
+  "An FPGA-based Emulation Process for Dynamic Quantum Circuits",
+  "10.1109/isqed65160.2025.11014465"
+ ],
+ [
+  "crossref",
+  2019,
+  "Efficient FPGA Emulation of Quantum Fourier Transform",
+  "10.1109/cstic.2019.8755730"
+ ],
+ [
+  "crossref",
+  2025,
+  "AEQUAM: Accelerating Quantum Algorithm Validation Through FPGA-Based Emulation",
+  "10.1109/access.2025.3589746"
+ ],
+ [
+  "crossref",
+  2026,
+  "FPGA-Based Emulation Framework for Two-Qubit Quantum Computation: Design, Implementation, and Validation v2",
+  "10.17504/protocols.io.dm6gp4bqpgzp/v2"
+ ],
+ [
+  "crossref",
+  2026,
+  "FPGA-Based Emulation Framework for Two-Qubit Quantum Computation: Design, Implementation, and Validation v1",
+  "10.17504/protocols.io.dm6gp4bqpgzp/v1"
+ ],
+ [
+  "crossref",
+  2026,
+  "FPGA-Based Emulation of Quantum Computing Systems: A Survey of Architectures, Noise Modelling, And Digital Twin Approaches",
+  "10.64643/ijirt.208360-459"
+ ],
+ [
+  "crossref",
+  2023,
+  "Scalable Quantum Error Correction for Surface Codes Using FPGA",
+  "10.1109/qce57702.2023.00106"
+ ],
+ [
+  "crossref",
+  2018,
+  "A Scalable High-Precision and High-Throughput Architecture for Emulation of Quantum Algorithms",
+  "10.1109/socc.2018.8618545"
+ ],
+ [
+  "arxiv",
+  "2021",
+  "FPGA-based electronic system for the control and readout of superconducting quantum processors",
+  "2110.07965v4"
+ ],
+ [
+  "arxiv",
+  "2024",
+  "Distributed Architecture for FPGA-based Superconducting Qubit Control",
+  "2404.15260v1"
+ ],
+ [
+  "arxiv",
+  "2023",
+  "QubiC 2.0: An Extensible Open-Source Qubit Control System Capable of Mid-Circuit Measurement and Feed-Forward",
+  "2309.10333v1"
+ ],
+ [
+  "arxiv",
+  "2025",
+  "Improved belief propagation is sufficient for real-time decoding of quantum memory",
+  "2506.01779v2"
+ ]
+]

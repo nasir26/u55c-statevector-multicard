@@ -1,0 +1,27 @@
+{
+ "source": "crossref",
+ "doi": "10.1155/2016/5718124",
+ "title": "An FPGA-Based Quantum Computing Emulation Framework Based on Serial-Parallel Architecture",
+ "venue": "International Journal of Reconfigurable Computing",
+ "volume": "2016",
+ "issue": null,
+ "pages": "1-18",
+ "year": 2016,
+ "authors": [
+  [
+   "Lee",
+   "Y. H."
+  ],
+  [
+   "Khalil-Hani",
+   "M."
+  ],
+  [
+   "Marsono",
+   "M. N."
+  ]
+ ],
+ "type": "journal-article",
+ "publisher": "Wiley",
+ "url": "https://doi.org/10.1155/2016/5718124"
+}

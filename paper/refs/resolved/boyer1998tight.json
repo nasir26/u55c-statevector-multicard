@@ -1,0 +1,27 @@
+{
+ "source": "arxiv",
+ "arxiv": "quant-ph/9605034",
+ "title": "Tight bounds on quantum searching",
+ "year": 1996,
+ "authors": [
+  [
+   "Boyer",
+   "Michel"
+  ],
+  [
+   "Brassard",
+   "Gilles"
+  ],
+  [
+   "Hoeyer",
+   "Peter"
+  ],
+  [
+   "Tapp",
+   "Alain"
+  ]
+ ],
+ "doi": "10.1002/(SICI)1521-3978(199806)46:4/5<493::AID-PROP493>3.0.CO;2-P",
+ "journal_ref": "Fortsch.Phys.46:493-506,1998",
+ "url": "https://arxiv.org/abs/quant-ph/9605034"
+}

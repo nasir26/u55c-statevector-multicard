@@ -1,0 +1,19 @@
+{
+ "source": "arxiv",
+ "arxiv": "1704.01127",
+ "title": "0.5 Petabyte Simulation of a 45-Qubit Quantum Circuit",
+ "year": 2017,
+ "authors": [
+  [
+   "H\u00e4ner",
+   "Thomas"
+  ],
+  [
+   "Steiger",
+   "Damian S."
+  ]
+ ],
+ "doi": "10.1145/3126908.3126947",
+ "journal_ref": "Proceedings of the International Conference for High Performance Computing, Networking, Storage and Analysis. SC 2017. Article No. 33",
+ "url": "https://arxiv.org/abs/1704.01127"
+}

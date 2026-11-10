@@ -1,0 +1,31 @@
+{
+ "source": "crossref",
+ "doi": "10.1088/2058-9565/ab8505",
+ "title": "Intel Quantum Simulator: a cloud-ready high-performance simulator of quantum circuits",
+ "venue": "Quantum Science and Technology",
+ "volume": "5",
+ "issue": "3",
+ "pages": "034007",
+ "year": 2020,
+ "authors": [
+  [
+   "Guerreschi",
+   "Gian Giacomo"
+  ],
+  [
+   "Hogaboam",
+   "Justin"
+  ],
+  [
+   "Baruffa",
+   "Fabio"
+  ],
+  [
+   "Sawaya",
+   "Nicolas P D"
+  ]
+ ],
+ "type": "journal-article",
+ "publisher": "IOP Publishing",
+ "url": "https://doi.org/10.1088/2058-9565/ab8505"
+}

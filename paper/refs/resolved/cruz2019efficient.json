@@ -1,0 +1,59 @@
+{
+ "source": "crossref",
+ "doi": "10.1002/qute.201900015",
+ "title": "Efficient Quantum Algorithms for GHZ and W States, and Implementation on the IBM Quantum Computer",
+ "venue": "Advanced Quantum Technologies",
+ "volume": "2",
+ "issue": "5-6",
+ "pages": "1900015",
+ "year": 2019,
+ "authors": [
+  [
+   "Cruz",
+   "Diogo"
+  ],
+  [
+   "Fournier",
+   "Romain"
+  ],
+  [
+   "Gremion",
+   "Fabien"
+  ],
+  [
+   "Jeannerot",
+   "Alix"
+  ],
+  [
+   "Komagata",
+   "Kenichi"
+  ],
+  [
+   "Tosic",
+   "Tara"
+  ],
+  [
+   "Thiesbrummel",
+   "Jarla"
+  ],
+  [
+   "Chan",
+   "Chun Lam"
+  ],
+  [
+   "Macris",
+   "Nicolas"
+  ],
+  [
+   "Dupertuis",
+   "Marc\u2010Andr\u00e9"
+  ],
+  [
+   "Javerzac\u2010Galy",
+   "Cl\u00e9ment"
+  ]
+ ],
+ "type": "journal-article",
+ "publisher": "Wiley",
+ "url": "https://doi.org/10.1002/qute.201900015"
+}

@@ -1,0 +1,323 @@
+{
+ "source": "crossref",
+ "doi": "10.1038/s41586-019-1666-5",
+ "title": "Quantum supremacy using a programmable superconducting processor",
+ "venue": "Nature",
+ "volume": "574",
+ "issue": "7779",
+ "pages": "505-510",
+ "year": 2019,
+ "authors": [
+  [
+   "Arute",
+   "Frank"
+  ],
+  [
+   "Arya",
+   "Kunal"
+  ],
+  [
+   "Babbush",
+   "Ryan"
+  ],
+  [
+   "Bacon",
+   "Dave"
+  ],
+  [
+   "Bardin",
+   "Joseph C."
+  ],
+  [
+   "Barends",
+   "Rami"
+  ],
+  [
+   "Biswas",
+   "Rupak"
+  ],
+  [
+   "Boixo",
+   "Sergio"
+  ],
+  [
+   "Brandao",
+   "Fernando G. S. L."
+  ],
+  [
+   "Buell",
+   "David A."
+  ],
+  [
+   "Burkett",
+   "Brian"
+  ],
+  [
+   "Chen",
+   "Yu"
+  ],
+  [
+   "Chen",
+   "Zijun"
+  ],
+  [
+   "Chiaro",
+   "Ben"
+  ],
+  [
+   "Collins",
+   "Roberto"
+  ],
+  [
+   "Courtney",
+   "William"
+  ],
+  [
+   "Dunsworth",
+   "Andrew"
+  ],
+  [
+   "Farhi",
+   "Edward"
+  ],
+  [
+   "Foxen",
+   "Brooks"
+  ],
+  [
+   "Fowler",
+   "Austin"
+  ],
+  [
+   "Gidney",
+   "Craig"
+  ],
+  [
+   "Giustina",
+   "Marissa"
+  ],
+  [
+   "Graff",
+   "Rob"
+  ],
+  [
+   "Guerin",
+   "Keith"
+  ],
+  [
+   "Habegger",
+   "Steve"
+  ],
+  [
+   "Harrigan",
+   "Matthew P."
+  ],
+  [
+   "Hartmann",
+   "Michael J."
+  ],
+  [
+   "Ho",
+   "Alan"
+  ],
+  [
+   "Hoffmann",
+   "Markus"
+  ],
+  [
+   "Huang",
+   "Trent"
+  ],
+  [
+   "Humble",
+   "Travis S."
+  ],
+  [
+   "Isakov",
+   "Sergei V."
+  ],
+  [
+   "Jeffrey",
+   "Evan"
+  ],
+  [
+   "Jiang",
+   "Zhang"
+  ],
+  [
+   "Kafri",
+   "Dvir"
+  ],
+  [
+   "Kechedzhi",
+   "Kostyantyn"
+  ],
+  [
+   "Kelly",
+   "Julian"
+  ],
+  [
+   "Klimov",
+   "Paul V."
+  ],
+  [
+   "Knysh",
+   "Sergey"
+  ],
+  [
+   "Korotkov",
+   "Alexander"
+  ],
+  [
+   "Kostritsa",
+   "Fedor"
+  ],
+  [
+   "Landhuis",
+   "David"
+  ],
+  [
+   "Lindmark",
+   "Mike"
+  ],
+  [
+   "Lucero",
+   "Erik"
+  ],
+  [
+   "Lyakh",
+   "Dmitry"
+  ],
+  [
+   "Mandr\u00e0",
+   "Salvatore"
+  ],
+  [
+   "McClean",
+   "Jarrod R."
+  ],
+  [
+   "McEwen",
+   "Matthew"
+  ],
+  [
+   "Megrant",
+   "Anthony"
+  ],
+  [
+   "Mi",
+   "Xiao"
+  ],
+  [
+   "Michielsen",
+   "Kristel"
+  ],
+  [
+   "Mohseni",
+   "Masoud"
+  ],
+  [
+   "Mutus",
+   "Josh"
+  ],
+  [
+   "Naaman",
+   "Ofer"
+  ],
+  [
+   "Neeley",
+   "Matthew"
+  ],
+  [
+   "Neill",
+   "Charles"
+  ],
+  [
+   "Niu",
+   "Murphy Yuezhen"
+  ],
+  [
+   "Ostby",
+   "Eric"
+  ],
+  [
+   "Petukhov",
+   "Andre"
+  ],
+  [
+   "Platt",
+   "John C."
+  ],
+  [
+   "Quintana",
+   "Chris"
+  ],
+  [
+   "Rieffel",
+   "Eleanor G."
+  ],
+  [
+   "Roushan",
+   "Pedram"
+  ],
+  [
+   "Rubin",
+   "Nicholas C."
+  ],
+  [
+   "Sank",
+   "Daniel"
+  ],
+  [
+   "Satzinger",
+   "Kevin J."
+  ],
+  [
+   "Smelyanskiy",
+   "Vadim"
+  ],
+  [
+   "Sung",
+   "Kevin J."
+  ],
+  [
+   "Trevithick",
+   "Matthew D."
+  ],
+  [
+   "Vainsencher",
+   "Amit"
+  ],
+  [
+   "Villalonga",
+   "Benjamin"
+  ],
+  [
+   "White",
+   "Theodore"
+  ],
+  [
+   "Yao",
+   "Z. Jamie"
+  ],
+  [
+   "Yeh",
+   "Ping"
+  ],
+  [
+   "Zalcman",
+   "Adam"
+  ],
+  [
+   "Neven",
+   "Hartmut"
+  ],
+  [
+   "Martinis",
+   "John M."
+  ]
+ ],
+ "type": "journal-article",
+ "publisher": "Springer Science and Business Media LLC",
+ "url": "https://doi.org/10.1038/s41586-019-1666-5"
+}

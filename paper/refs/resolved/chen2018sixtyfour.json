@@ -1,0 +1,39 @@
+{
+ "source": "crossref",
+ "doi": "10.1016/j.scib.2018.06.007",
+ "title": "64-qubit quantum circuit simulation",
+ "venue": "Science Bulletin",
+ "volume": "63",
+ "issue": "15",
+ "pages": "964-971",
+ "year": 2018,
+ "authors": [
+  [
+   "Chen",
+   "Zhao-Yun"
+  ],
+  [
+   "Zhou",
+   "Qi"
+  ],
+  [
+   "Xue",
+   "Cheng"
+  ],
+  [
+   "Yang",
+   "Xia"
+  ],
+  [
+   "Guo",
+   "Guang-Can"
+  ],
+  [
+   "Guo",
+   "Guo-Ping"
+  ]
+ ],
+ "type": "journal-article",
+ "publisher": "Elsevier BV",
+ "url": "https://doi.org/10.1016/j.scib.2018.06.007"
+}

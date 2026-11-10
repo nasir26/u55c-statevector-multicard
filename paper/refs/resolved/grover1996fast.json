@@ -1,0 +1,19 @@
+{
+ "source": "crossref",
+ "doi": "10.1145/237814.237866",
+ "title": "A fast quantum mechanical algorithm for database search",
+ "venue": "Proceedings of the twenty-eighth annual ACM symposium on Theory of computing  - STOC '96",
+ "volume": null,
+ "issue": null,
+ "pages": "212-219",
+ "year": 1996,
+ "authors": [
+  [
+   "Grover",
+   "Lov K."
+  ]
+ ],
+ "type": "proceedings-article",
+ "publisher": "ACM Press",
+ "url": "https://doi.org/10.1145/237814.237866"
+}

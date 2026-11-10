@@ -1,0 +1,35 @@
+{
+ "source": "crossref",
+ "doi": "10.1145/3447818.3460357",
+ "title": "HyQuas",
+ "venue": "Proceedings of the ACM International Conference on Supercomputing",
+ "volume": null,
+ "issue": null,
+ "pages": "443-454",
+ "year": 2021,
+ "authors": [
+  [
+   "Zhang",
+   "Chen"
+  ],
+  [
+   "Song",
+   "Zeyu"
+  ],
+  [
+   "Wang",
+   "Haojie"
+  ],
+  [
+   "Rong",
+   "Kaiyuan"
+  ],
+  [
+   "Zhai",
+   "Jidong"
+  ]
+ ],
+ "type": "proceedings-article",
+ "publisher": "ACM",
+ "url": "https://doi.org/10.1145/3447818.3460357"
+}

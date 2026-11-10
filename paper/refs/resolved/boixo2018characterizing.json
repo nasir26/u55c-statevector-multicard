@@ -1,0 +1,51 @@
+{
+ "source": "crossref",
+ "doi": "10.1038/s41567-018-0124-x",
+ "title": "Characterizing quantum supremacy in near-term devices",
+ "venue": "Nature Physics",
+ "volume": "14",
+ "issue": "6",
+ "pages": "595-600",
+ "year": 2018,
+ "authors": [
+  [
+   "Boixo",
+   "Sergio"
+  ],
+  [
+   "Isakov",
+   "Sergei V."
+  ],
+  [
+   "Smelyanskiy",
+   "Vadim N."
+  ],
+  [
+   "Babbush",
+   "Ryan"
+  ],
+  [
+   "Ding",
+   "Nan"
+  ],
+  [
+   "Jiang",
+   "Zhang"
+  ],
+  [
+   "Bremner",
+   "Michael J."
+  ],
+  [
+   "Martinis",
+   "John M."
+  ],
+  [
+   "Neven",
+   "Hartmut"
+  ]
+ ],
+ "type": "journal-article",
+ "publisher": "Springer Science and Business Media LLC",
+ "url": "https://doi.org/10.1038/s41567-018-0124-x"
+}

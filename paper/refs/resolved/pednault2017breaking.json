@@ -1,0 +1,47 @@
+{
+ "source": "arxiv",
+ "arxiv": "1710.05867",
+ "title": "Pareto-Efficient Quantum Circuit Simulation Using Tensor Contraction Deferral",
+ "year": 2017,
+ "authors": [
+  [
+   "Pednault",
+   "Edwin"
+  ],
+  [
+   "Gunnels",
+   "John A."
+  ],
+  [
+   "Nannicini",
+   "Giacomo"
+  ],
+  [
+   "Horesh",
+   "Lior"
+  ],
+  [
+   "Magerlein",
+   "Thomas"
+  ],
+  [
+   "Solomonik",
+   "Edgar"
+  ],
+  [
+   "Draeger",
+   "Erik W."
+  ],
+  [
+   "Holland",
+   "Eric T."
+  ],
+  [
+   "Wisnieff",
+   "Robert"
+  ]
+ ],
+ "doi": null,
+ "journal_ref": null,
+ "url": "https://arxiv.org/abs/1710.05867"
+}

@@ -1,0 +1,95 @@
+{
+ "source": "crossref",
+ "doi": "10.22331/q-2021-10-06-559",
+ "title": "Qulacs: a fast and versatile quantum circuit simulator for research purpose",
+ "venue": "Quantum",
+ "volume": "5",
+ "issue": null,
+ "pages": "559",
+ "year": 2021,
+ "authors": [
+  [
+   "Suzuki",
+   "Yasunari"
+  ],
+  [
+   "Kawase",
+   "Yoshiaki"
+  ],
+  [
+   "Masumura",
+   "Yuya"
+  ],
+  [
+   "Hiraga",
+   "Yuria"
+  ],
+  [
+   "Nakadai",
+   "Masahiro"
+  ],
+  [
+   "Chen",
+   "Jiabao"
+  ],
+  [
+   "Nakanishi",
+   "Ken M."
+  ],
+  [
+   "Mitarai",
+   "Kosuke"
+  ],
+  [
+   "Imai",
+   "Ryosuke"
+  ],
+  [
+   "Tamiya",
+   "Shiro"
+  ],
+  [
+   "Yamamoto",
+   "Takahiro"
+  ],
+  [
+   "Yan",
+   "Tennin"
+  ],
+  [
+   "Kawakubo",
+   "Toru"
+  ],
+  [
+   "Nakagawa",
+   "Yuya O."
+  ],
+  [
+   "Ibe",
+   "Yohei"
+  ],
+  [
+   "Zhang",
+   "Youyuan"
+  ],
+  [
+   "Yamashita",
+   "Hirotsugu"
+  ],
+  [
+   "Yoshimura",
+   "Hikaru"
+  ],
+  [
+   "Hayashi",
+   "Akihiro"
+  ],
+  [
+   "Fujii",
+   "Keisuke"
+  ]
+ ],
+ "type": "journal-article",
+ "publisher": "Verein zur Forderung des Open Access Publizierens in den Quantenwissenschaften",
+ "url": "https://doi.org/10.22331/q-2021-10-06-559"
+}
