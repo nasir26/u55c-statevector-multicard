@@ -21,7 +21,7 @@ export PYTHONDONTWRITEBYTECODE := 1
 export PYTHONNOUSERSITE        := 1
 export MPLCONFIGDIR            ?= $(CURDIR)/$(BUILD)/mplconfig
 
-.PHONY: help setup lint test test-quick reproduce tables figures check paper csim bitstreams hw-test clean
+.PHONY: help setup lint test test-quick reproduce tables figures check paper paper-submitted csim bitstreams hw-test clean
 
 help:
 	@echo "Hardware free:"
@@ -31,6 +31,7 @@ help:
 	@echo "  make test-quick  the same without the wide gate sweep (about 20 minutes shorter)"
 	@echo "  make reproduce   regenerate every table, macro and figure from results/raw and compare with the committed ones"
 	@echo "  make paper       build the manuscript PDF (needs latexmk)"
+	@echo "  make paper-submitted  build the revision as submitted and the original submission"
 	@echo "Needs Vitis 2023.2 / Alveo U55C cards:"
 	@echo "  make csim        C simulation of the complex128 engine against the golden model (g++ with the Vitis HLS headers)"
 	@echo "  make bitstreams  download the release bitstreams and check their SHA-256"
@@ -64,6 +65,14 @@ check:
 
 paper: tables figures
 	cd paper/revised && latexmk -pdf -interaction=nonstopmode -halt-on-error main_revised.tex
+
+# the revision as submitted (paper/manuscript/) and the original submission (built from paper/revised/, whose class
+# file and figures it uses); not regenerated from the data
+paper-submitted:
+	mkdir -p build/paper-submitted build/paper-original
+	cd paper/manuscript && latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=../../build/paper-submitted manuscript.tex
+	cd paper/revised && latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=../../build/paper-original ../original-submission/submitted_main.tex
+	@echo "revision as submitted: build/paper-submitted/manuscript.pdf; original submission: build/paper-original/submitted_main.pdf"
 
 $(BUILD)/sv128_tb: sv128/kernels/sv128_engine.cpp sv128/kernels/tb.cpp
 	@test -f $(XILINX_HLS)/include/ap_int.h || { echo "set XILINX_HLS to a Vitis HLS install (needs include/ap_int.h)"; exit 2; }
